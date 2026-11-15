@@ -2,9 +2,9 @@ import type { Dictionary } from "../dictionary";
 
 export const en: Dictionary = {
 	meta: {
-		title: "Interpolation Calculator – Linear, Logarithmic & Bilinear, Step by Step",
+		title: "Interpolation Calculator – Linear, Logarithmic & Bilinear",
 		description:
-			"Estimate values between known data points with linear, logarithmic, or double (bilinear) interpolation. Every result shows the full working, with worked examples and guidance on choosing a method.",
+			"Free interpolation calculator for linear, logarithmic and double (bilinear) interpolation. Enter your known points and see every step of the working.",
 	},
 
 	header: {
