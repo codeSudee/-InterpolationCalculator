@@ -249,8 +249,8 @@ export const en: Dictionary = {
 				{
 					heading: "Who runs this site",
 					body: [
-						"I'm Sudeepto Jharimunya, a computer science student and developer. I built interpcalc.com because interpolation kept coming up in coursework, and the online tools I found returned a bare number with no way to check it. I write and maintain the calculator, the worked examples and every guide on the site myself.",
-						"The guides are written from the method outward: each one states the formula, works a real example by hand, and checks the result against the calculator and, where the example uses published data, against the reference it came from. Pages list their sources and the date they were last updated.",
+						"I'm Sudeepto Jharimunya, a computer science student and developer, and I build and maintain interpcalc.com: the calculator, its worked examples and the guides.",
+						"Each guide states the formula and works a real example step by step. Every number in the examples is recomputed independently and checked against the calculator, and where an example uses published data, the value is compared with the reference it came from. Pages list their sources and the date they were last updated.",
 					],
 				},
 				{
@@ -402,7 +402,7 @@ export const en: Dictionary = {
 				{
 					heading: "Reporting a wrong result",
 					body: [
-						"If a calculation looks incorrect, please include the exact numbers you entered, the mode you used (linear, logarithmic or bilinear) and the answer you expected. With those, I can reproduce the problem and check it against a hand calculation. If you are working from a published table, the name of the table helps too.",
+						"If a calculation looks incorrect, please include the exact numbers you entered, the mode you used (linear, logarithmic or bilinear) and the answer you expected. With those, I can reproduce the problem and check it against the formula. If you are working from a published table, the name of the table helps too.",
 					],
 				},
 				{
