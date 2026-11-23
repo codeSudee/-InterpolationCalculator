@@ -35,7 +35,11 @@ export default defineConfig({
 					it: 'it',
 				},
 			},
-			filter: (page) => !page.includes('/404') && !page.includes('/500'),
+			// Translated legal pages are noindexed (see LegalPage.astro), so keep them out of the sitemap.
+				filter: (page) =>
+					!page.includes('/404') &&
+					!page.includes('/500') &&
+					!/\/(es|ja|fr|de|pt|ko|it)\/(about|contact|privacy|terms)\/$/.test(page),
 			serialize(item) {
 				const lastmod = lastmodByUrl.get(item.url);
 				if (lastmod) {

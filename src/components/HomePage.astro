@@ -4,6 +4,7 @@ import InterpolationCalculator from "./InterpolationCalculator.astro";
 import { getDictionary, localizedPath } from "../i18n/utils";
 import type { Locale } from "../i18n/languages";
 import { landingPages } from "../data/landing-pages";
+import { personJsonLd } from "../data/author";
 
 interface Props {
 	locale: Locale;
@@ -26,6 +27,7 @@ const jsonLd: object[] = [
 		description: dict.meta.description,
 		inLanguage: locale,
 		offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+		creator: personJsonLd(),
 		featureList: [
 			"Linear interpolation calculator",
 			"Logarithmic interpolation calculator",
@@ -61,6 +63,7 @@ if (locale === "en") {
 			name: "Interpolation Calculator Online",
 			url: new URL("/", site).toString(),
 			logo: new URL("/web-app-manifest-512x512.png", site).toString(),
+			founder: personJsonLd(),
 		},
 	);
 }

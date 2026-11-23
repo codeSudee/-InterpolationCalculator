@@ -23,7 +23,12 @@ const { locale, currentPath, content } = Astro.props;
 const dict = getDictionary(locale);
 ---
 
-<Layout locale={locale} title={content.metaTitle} description={content.metaDescription} currentPath={currentPath}>
+<!--
+	Translated legal pages stay reachable from each locale's footer but are noindexed: they are
+	near-identical boilerplate, and dozens of them in the index dilute a small site's real content.
+	The English versions are indexed and carry no hreflang set, since their translations are noindexed.
+-->
+<Layout locale={locale} title={content.metaTitle} description={content.metaDescription} currentPath={currentPath} noindex={locale !== "en"} alternates={false}>
 	<section class="container-page py-14 sm:py-20">
 		<div class="mx-auto max-w-2xl">
 			<a

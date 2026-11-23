@@ -38,7 +38,14 @@ export interface LandingPage {
 	related: string[];
 	/** ISO date the page content was last changed (real date, used for sitemap lastmod). */
 	updated: string;
+	/** Where the reference values and methods on the page come from. Shown under the article. */
+	sources?: Array<{ label: string; url?: string }>;
 }
+
+const NIST_WATER = {
+	label: "NIST Chemistry WebBook, SRD 69: Thermophysical Properties of Fluid Systems (water)",
+	url: "https://webbook.nist.gov/chemistry/fluid/",
+};
 
 export const landingPages: LandingPage[] = [
 	{
@@ -101,7 +108,8 @@ export const landingPages: LandingPage[] = [
 			},
 		],
 		related: ["how-to-interpolate", "interpolation-formula", "bilinear-interpolation-calculator", "logarithmic-interpolation-calculator", "extrapolation-calculator"],
-		updated: "2026-11-03",
+		updated: "2026-11-23",
+		sources: [NIST_WATER],
 	},
 	{
 		slug: "logarithmic-interpolation-calculator",
@@ -140,6 +148,19 @@ export const landingPages: LandingPage[] = [
 					"If both axes are logarithmic (a log–log plot), enter ln(y₁) and ln(y₂) in the y fields instead of y₁ and y₂. The result is then ln(y), and raising e to that power gives the y value you want.",
 				],
 			},
+			{
+				heading: "Worked example: log–log data",
+				body: [
+					"Data that follows a power law, such as y = x², is straight on a log–log plot. Suppose a table gives y = 100 at x = 10 and y = 1,000,000 at x = 1000, and you want y at x = 100. Enter ln(100) = 4.6052 and ln(1,000,000) = 13.8155 as y₁ and y₂. The target is halfway across in log space, so the result is 4.6052 + 0.5 × (13.8155 − 4.6052) = 9.2103, and e^9.2103 = 10,000, which is exactly 100².",
+					"Interpolating the raw y values against ln(x) would give 500,050 instead, and a plain straight line would give about 91,000. Only the log–log version recovers the power law.",
+				],
+			},
+			{
+				heading: "Where logarithmic interpolation is used",
+				body: [
+					"Use it whenever the data is plotted on a logarithmic axis in its source. Common cases are frequency response curves in acoustics and electronics, where gain in decibels is plotted against frequency; soil and aggregate grading curves, where the percentage passing is plotted against sieve size to read off sizes such as D10 and D60; and fatigue S–N curves, which are usually straight on log–log axes. If you are unsure, plot your points with a logarithmic x-axis. If they line up better that way than on ordinary axes, logarithmic interpolation is the better choice. The [accuracy guide](/linear-interpolation-error/) explains why matching the method to the shape of the data reduces the error.",
+				],
+			},
 		],
 		faqs: [
 			{
@@ -156,7 +177,7 @@ export const landingPages: LandingPage[] = [
 			},
 		],
 		related: ["linear-interpolation-calculator", "interpolation-formula", "extrapolation-calculator"],
-		updated: "2026-11-03",
+		updated: "2026-11-23",
 	},
 	{
 		slug: "bilinear-interpolation-calculator",
@@ -303,7 +324,8 @@ export const landingPages: LandingPage[] = [
 			},
 		],
 		related: ["bilinear-interpolation-calculator", "linear-interpolation-calculator", "interpolation-formula"],
-		updated: "2026-11-03",
+		updated: "2026-11-23",
+		sources: [NIST_WATER, { label: "IAPWS R7-97(2012): Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam", url: "https://www.iapws.org/relguide/IF97-Rev.html" }],
 	},
 	{
 		slug: "extrapolation-calculator",
@@ -706,7 +728,325 @@ export const landingPages: LandingPage[] = [
 			},
 		],
 		related: ["how-to-interpolate", "linear-interpolation-calculator", "bilinear-interpolation-calculator", "logarithmic-interpolation-calculator"],
-		updated: "2026-11-03",
+		updated: "2026-11-23",
+		sources: [NIST_WATER, { label: "Microsoft Support: FORECAST and FORECAST.LINEAR functions", url: "https://support.microsoft.com/en-us/office/forecast-and-forecast-linear-functions-50ca49c9-7b40-4892-94e4-7ad38bbeda99" }],
+	},
+	{
+		slug: "interpolation-examples",
+		nav: "Interpolation examples",
+		blurb: "Eight worked problems with full solutions, from exam questions to statistics.",
+		title: "Interpolation Examples: 8 Worked Problems With Solutions",
+		description:
+			"Eight worked interpolation examples with full solutions: tables, air density, grouped-data medians, yields, inverse, logarithmic and double interpolation.",
+		h1: "Interpolation Examples With Solutions",
+		intro:
+			"These eight problems cover the situations where interpolation actually comes up: exam questions, reading reference tables, statistics, finance, tank calibration, logarithmic data and two-input tables. Each one shows the full working so you can follow it by hand. The calculator below is preloaded with Example 2, and you can type in the numbers from any other example to check it.",
+		preset: {
+			mode: "linear",
+			values: { "lin-x1": "0", "lin-y1": "1.225", "lin-x2": "1000", "lin-y2": "1.112", "lin-x": "600" },
+		},
+		presetNote: "Preloaded: Example 2, air density at 600 m from the standard-atmosphere values at sea level and 1000 m.",
+		reserve: "min-h-[29.5rem] sm:min-h-[26rem]",
+		sections: [
+			{
+				heading: "Example 1: a textbook question",
+				body: [
+					"Question: a function has f(2) = 7 and f(5) = 16. Estimate f(3) by linear interpolation.",
+					"The slope between the two points is (16 − 7) / (5 − 2) = 3. The target is 1 unit past x = 2, so f(3) ≈ 7 + 1 × 3 = 10. A quick sanity check: 3 is a third of the way from 2 to 5, and 10 is a third of the way from 7 to 16.",
+				],
+			},
+			{
+				heading: "Example 2: air density at altitude",
+				body: [
+					"The International Standard Atmosphere gives an air density of 1.225 kg/m³ at sea level and about 1.112 kg/m³ at 1000 m. A drone or small aircraft calculation needs the density at 600 m.",
+					"The target is 600 / 1000 = 0.6 of the way up. The change across the gap is 1.112 − 1.225 = −0.113, and 0.6 × (−0.113) = −0.0678, so the density is about 1.225 − 0.0678 = 1.157 kg/m³. The standard-atmosphere formula gives 1.156 kg/m³ at 600 m, so a straight line across a 1000 m gap is already within 0.1%.",
+				],
+			},
+			{
+				heading: "Example 3: the median of grouped data",
+				body: [
+					"Statistics courses use interpolation to estimate a median when only class counts are known. Suppose 50 students' marks are grouped in classes 10 wide, 18 students scored below 30, and 12 students scored from 30 to 40. The 25th student, the median, falls in the 30–40 class.",
+					"The median is 25 − 18 = 7 students into a class of 12, so it sits 7/12 of the way through that class: 30 + (7 / 12) × 10 = 35.83. This is the textbook formula L + ((n/2 − CF) / f) × w, and it is ordinary linear interpolation on the cumulative count. It assumes marks are spread evenly within the class.",
+				],
+				code: ["median ≈ L + ((n/2 − CF) / f) × w = 30 + ((25 − 18) / 12) × 10 = 35.83"],
+			},
+			{
+				heading: "Example 4: a missing year between two counts",
+				body: [
+					"An illustrative town counted 48,200 residents in 2010 and 53,900 in 2020. A planner wants an estimate for 2016.",
+					"2016 is 0.6 of the way through the decade. The change was 53,900 − 48,200 = 5,700, and 0.6 × 5,700 = 3,420, so the estimate is 48,200 + 3,420 = 51,620. Linear interpolation assumes the same number of new residents each year. If growth is better described as a steady percentage, interpolating the logarithm of the population is the more faithful choice, and gives a slightly lower figure.",
+				],
+			},
+			{
+				heading: "Example 5: a yield between two maturities",
+				body: [
+					"Bond desks fill gaps in a yield curve the same way. With an illustrative 2-year yield of 4.10% and a 5-year yield of 4.40%, a 3-year bond sits one third of the way along. The yield gap is 0.30 percentage points, a third of it is 0.10, so the estimate is 4.20%.",
+					"Real curve-building often uses smoother methods, but straight-line interpolation between neighbouring maturities is a common first estimate and is easy to audit.",
+				],
+			},
+			{
+				heading: "Example 6: working backwards to find x",
+				body: [
+					"A tank's calibration chart lists 512 L at a dipstick depth of 40 cm and 655 L at 50 cm. At what depth does the tank hold 600 L? Here y is known and x is wanted, so the formula is turned around.",
+					"The target volume is (600 − 512) / (655 − 512) = 88 / 143 = 0.615 of the way between the two rows. The depth is therefore 40 + 0.615 × 10 = 46.2 cm. The [inverse interpolation calculator](/inverse-interpolation-calculator/) explains this rearrangement in more detail.",
+				],
+			},
+			{
+				heading: "Example 7: data on a logarithmic scale",
+				body: [
+					"A speaker's response is −3 dB at 100 Hz and −1 dB at 1000 Hz. What is it at 300 Hz? Frequency response is plotted on a logarithmic axis, and a straight line on that axis is the right assumption.",
+					"On a log axis, 300 Hz is ln(300/100) / ln(1000/100) = 1.0986 / 2.3026 = 0.477 of the way along, so the response is −3 + 0.477 × 2 = −2.05 dB. Plain linear interpolation would place 300 Hz only 200 / 900 = 0.222 of the way along and give −2.56 dB, half a decibel away. The [logarithmic interpolation calculator](/logarithmic-interpolation-calculator/) does this automatically.",
+				],
+			},
+			{
+				heading: "Example 8: a two-input table",
+				body: [
+					"An illustrative engine table gives fuel use in litres per hour at two speeds and two loads. The operating point of 1400 rpm and 25% load falls inside the cell, so two interpolations are needed.",
+					"Speed is (1400 − 1000) / 1000 = 0.4 of the way across and load is (25 − 20) / 20 = 0.25 of the way down. At 20% load: 12 + 0.4 × (18 − 12) = 14.4. At 40% load: 20 + 0.4 × (30 − 20) = 24. Between those: 14.4 + 0.25 × (24 − 14.4) = 16.8 L/h. Enter the four corners in the Double (bilinear) tab to check it, or read the [bilinear interpolation guide](/bilinear-interpolation-calculator/).",
+				],
+				table: {
+					headers: ["Load \\ Speed", "1000 rpm", "2000 rpm"],
+					rows: [
+						["20% load", "12 L/h", "18 L/h"],
+						["40% load", "20 L/h", "30 L/h"],
+					],
+				},
+			},
+			{
+				heading: "Mistakes these examples avoid",
+				body: [
+					"Most wrong answers come from three slips. The first is pairing a y value with the wrong x, which usually puts the answer outside the two y values; a true interpolation always lands between them. The second is dropping a minus sign when the values fall, as in Example 2. The third is using a straight line on data that is not straight, as Example 7 shows. If you are unsure whether your data is straight enough, the [accuracy guide](/linear-interpolation-error/) shows how to estimate the error.",
+				],
+			},
+		],
+		faqs: [
+			{
+				q: "What is a simple example of interpolation?",
+				a: "If a table lists 7 at x = 2 and 16 at x = 5, interpolation estimates the value at x = 3 as 10, because 3 is a third of the way from 2 to 5 and 10 is a third of the way from 7 to 16.",
+			},
+			{
+				q: "Where is interpolation used in real life?",
+				a: "It is used to read reference tables in engineering and science, estimate medians and percentiles from grouped data, fill gaps in time series, build yield curves in finance, convert calibration charts and resize images.",
+			},
+			{
+				q: "How do I check an interpolation answer?",
+				a: "Confirm the answer lies between the two known y values and that it sits the same fraction of the way between them as the target sits between the two x values. You can also enter the numbers into the calculator on this page.",
+			},
+		],
+		related: ["how-to-interpolate", "linear-interpolation-calculator", "inverse-interpolation-calculator", "bilinear-interpolation-calculator", "linear-interpolation-error"],
+		updated: "2026-11-23",
+		sources: [
+			{ label: "ISO 2533:1975, Standard Atmosphere (air density values in Example 2)" },
+		],
+	},
+	{
+		slug: "linear-interpolation-python",
+		nav: "Linear interpolation in Python",
+		blurb: "numpy.interp, SciPy and pandas, with code you can run and the pitfalls.",
+		title: "Linear Interpolation in Python: NumPy, SciPy & pandas",
+		description:
+			"How to do linear interpolation in Python with numpy.interp, SciPy and pandas, plus a plain-Python version, log and 2D interpolation, and common pitfalls.",
+		h1: "Linear Interpolation in Python",
+		intro:
+			"For most jobs, linear interpolation in Python is one call to numpy.interp. This guide shows that call on a real table, then covers the cases where it quietly does something you might not expect: targets outside the data, unsorted inputs, logarithmic data, two-input tables and gaps in a pandas series. Every snippet was run and its output is shown. The calculator below uses the same table, so you can compare its answer with your code.",
+		preset: {
+			mode: "linear",
+			values: { "lin-x1": "20", "lin-y1": "998.21", "lin-x2": "30", "lin-y2": "995.65", "lin-x": "25" },
+		},
+		presetNote: "Preloaded: density of water at 25 °C from the 20 °C and 30 °C rows, the same lookup as the first snippet.",
+		reserve: "min-h-[29.5rem] sm:min-h-[26rem]",
+		sections: [
+			{
+				heading: "numpy.interp: the one-line answer",
+				body: [
+					"`np.interp(x, xp, fp)` takes the target, the known x values and the known y values. It finds the two points either side of each target and applies the [linear interpolation formula](/interpolation-formula/). Here it reads a density-of-water table at 25 °C.",
+					"The result prints as 996.9300000000001 rather than 996.93. That is ordinary floating-point rounding, not an error, so round for display with `round(value, 2)`.",
+				],
+				code: [
+					"import numpy as np\n\ntemps = [10, 20, 30, 40]                      # °C\ndensity = [999.70, 998.21, 995.65, 992.22]     # kg/m³\n\nprint(np.interp(25, temps, density))\n# 996.9300000000001",
+				],
+			},
+			{
+				heading: "Many targets at once",
+				body: [
+					"Pass an array of targets and you get an array back, which is far faster than looping in Python when you have thousands of values.",
+				],
+				code: ["print(np.interp([15, 25, 35], temps, density))\n# [998.955 996.93  993.935]"],
+			},
+			{
+				heading: "Pitfall 1: targets outside the data are clamped",
+				body: [
+					"`np.interp` does not extrapolate. A target below the first x returns the first y, and a target above the last x returns the last y, with no warning. That is safe for a lookup table but can hide a bug. Pass `left` and `right` to get `nan` instead, so out-of-range targets are obvious.",
+				],
+				code: [
+					"print(np.interp([5, 45], temps, density))\n# [999.7  992.22]\n\nprint(np.interp([5, 45], temps, density, left=np.nan, right=np.nan))\n# [nan nan]",
+				],
+			},
+			{
+				heading: "Pitfall 2: xp must be increasing",
+				body: [
+					"`np.interp` assumes the known x values are sorted in increasing order and does not check. With a descending table, such as pressure falling with altitude, the results are silently wrong. Sort both lists together first, for example with `order = np.argsort(xp)` and then `xp[order]` and `fp[order]`.",
+				],
+			},
+			{
+				heading: "When you do want extrapolation: SciPy",
+				body: [
+					"`scipy.interpolate.make_interp_spline` with `k=1` builds the same piecewise straight line, but it continues the end segments past the data. Older code often uses `interp1d(..., fill_value=\"extrapolate\")` for this. SciPy now documents `interp1d` as legacy, so prefer the spline function in new code. Read [interpolation vs extrapolation](/interpolation-vs-extrapolation/) before trusting a value far outside the table.",
+				],
+				code: [
+					"from scipy.interpolate import make_interp_spline\n\nline = make_interp_spline(temps, density, k=1)\nprint(line(25), line(45))\n# 996.9300000000001 990.5050000000001",
+				],
+			},
+			{
+				heading: "Without any libraries",
+				body: [
+					"If you cannot add NumPy, the standard library's `bisect` finds the right pair of rows. This version raises an error outside the table instead of guessing.",
+				],
+				code: [
+					"from bisect import bisect_right\n\ndef interpolate(x, xs, ys):\n    i = bisect_right(xs, x) - 1\n    if i < 0 or i >= len(xs) - 1:\n        raise ValueError(\"x is outside the table\")\n    x1, x2, y1, y2 = xs[i], xs[i + 1], ys[i], ys[i + 1]\n    return y1 + (x - x1) * (y2 - y1) / (x2 - x1)\n\nprint(round(interpolate(25, temps, density), 2))\n# 996.93",
+				],
+			},
+			{
+				heading: "Logarithmic data",
+				body: [
+					"For data that is straight on a log x-axis, interpolate in log space by passing the logarithms of the x values. This reproduces the speaker-response example from the [worked examples](/interpolation-examples/) page. All x values must be positive.",
+				],
+				code: [
+					"print(np.interp(np.log(300), np.log([100, 1000]), [-3, -1]))\n# -2.0457574905606752",
+				],
+			},
+			{
+				heading: "Two-input tables",
+				body: [
+					"For [bilinear interpolation](/bilinear-interpolation-calculator/), `RegularGridInterpolator` takes the grid axes and a 2D array of values, where `values[i][j]` is the value at the i-th x and the j-th y. This is the same table as the double-interpolation example in [interpolation in Excel](/interpolation-in-excel/).",
+				],
+				code: [
+					"from scipy.interpolate import RegularGridInterpolator\n\nx = [100, 200]\ny = [10, 20]\nvalues = [[3, 7],    # x = 100: y = 10, y = 20\n          [5, 11]]   # x = 200: y = 10, y = 20\n\ngrid = RegularGridInterpolator((x, y), values)\nprint(grid([[150, 12]]))\n# [5.]",
+				],
+			},
+			{
+				heading: "Filling gaps in pandas",
+				body: [
+					"`Series.interpolate()` fills missing values, but by default it treats the rows as equally spaced and ignores the index. When the index holds real positions, such as unevenly spaced times, use `method=\"index\"`. In this series the gap is at position 1 of a 0-to-4 span, so the correct value is 13, not 16.",
+				],
+				code: [
+					"import pandas as pd\n\ns = pd.Series([10.0, None, 22.0], index=[0, 1, 4])\nprint(s.interpolate().tolist())\n# [10.0, 16.0, 22.0]\nprint(s.interpolate(method=\"index\").tolist())\n# [10.0, 13.0, 22.0]",
+				],
+			},
+		],
+		faqs: [
+			{
+				q: "What is the fastest way to interpolate in Python?",
+				a: "For one-dimensional linear interpolation, numpy.interp is the simplest and is fast, especially when you pass all your targets as one array instead of looping.",
+			},
+			{
+				q: "Why does numpy.interp return the end value for targets outside my data?",
+				a: "That is its documented behaviour: it clamps to the first or last y value. Pass left=np.nan and right=np.nan to flag out-of-range targets, or use scipy.interpolate.make_interp_spline with k=1 if you want the line extended.",
+			},
+			{
+				q: "Is scipy.interpolate.interp1d deprecated?",
+				a: "SciPy documents interp1d as legacy, which means it still works but is not recommended for new code. Use numpy.interp for simple linear interpolation and make_interp_spline for extrapolation or higher-order splines.",
+			},
+		],
+		related: ["interpolation-in-excel", "linear-interpolation-calculator", "bilinear-interpolation-calculator", "interpolation-examples"],
+		updated: "2026-11-23",
+		sources: [
+			{ label: "NumPy documentation: numpy.interp", url: "https://numpy.org/doc/stable/reference/generated/numpy.interp.html" },
+			{ label: "SciPy documentation: make_interp_spline", url: "https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.make_interp_spline.html" },
+			{ label: "SciPy documentation: RegularGridInterpolator", url: "https://docs.scipy.org/doc/scipy/reference/generated/scipy.interpolate.RegularGridInterpolator.html" },
+			{ label: "pandas documentation: Series.interpolate", url: "https://pandas.pydata.org/docs/reference/api/pandas.Series.interpolate.html" },
+			NIST_WATER,
+		],
+	},
+	{
+		slug: "linear-interpolation-error",
+		nav: "Linear interpolation accuracy",
+		blurb: "How far off a straight-line estimate can be, and how to tell before you trust it.",
+		title: "How Accurate Is Linear Interpolation? Error Bound & Checks",
+		description:
+			"How accurate linear interpolation is: the error bound h²/8 × max|f″|, which way the error leans, why halving the gap helps, and a three-point check.",
+		h1: "How Accurate Is Linear Interpolation?",
+		intro:
+			"Linear interpolation is exact only when the data really is a straight line between the two points. Everywhere else it is off by an amount that depends on two things: how far apart the points are and how sharply the data curves. This page shows how to estimate that error, which direction it leans, and how to correct for it with a third table row. The calculator below is preloaded with the square-root example used throughout.",
+		preset: {
+			mode: "linear",
+			values: { "lin-x1": "4", "lin-y1": "2", "lin-x2": "9", "lin-y2": "3", "lin-x": "6" },
+		},
+		presetNote: "Preloaded: √6 estimated from √4 = 2 and √9 = 3. The true value is 2.4495.",
+		reserve: "min-h-[29.5rem] sm:min-h-[26rem]",
+		sections: [
+			{
+				heading: "A first look: estimating √6",
+				body: [
+					"Square roots of perfect squares are easy, so take √4 = 2 and √9 = 3 and interpolate at 6. The target is 2/5 of the way along, so the estimate is 2 + 0.4 × 1 = 2.4. The true value is 2.4495, so the straight line is low by about 0.05, an error of 2%.",
+					"The error has a cause you can see on a graph. √x bends downward, so the straight chord between two points on it lies below the curve, and every interpolated value in between comes out too low.",
+				],
+			},
+			{
+				heading: "The error bound",
+				body: [
+					"For a smooth function f, the error of linear interpolation between x₁ and x₂ = x₁ + h is never larger than h²/8 times the largest size of the second derivative f″ on that interval. The second derivative measures how sharply the data curves, and the h² term means the gap between the points matters a great deal.",
+					"For √x on [4, 9], f″(x) = −1 / (4x^(3/2)), whose size is largest at x = 4, where it is 1/32. With h = 5 the bound is 25/8 × 1/32 ≈ 0.098. The actual error at 6 was 0.049, comfortably inside it. The bound is a worst case. It is most useful for deciding in advance whether a table is fine enough for the accuracy you need.",
+				],
+				code: ["|error| ≤ (h² / 8) × max |f″(x)|   where h = x₂ − x₁"],
+			},
+			{
+				heading: "Halving the gap cuts the error by about four",
+				body: [
+					"Because the error grows with h², points twice as close give roughly a quarter of the error. The table below interpolates √x at the midpoint of intervals that start at 4 and shrink. Each halving cuts the error by a factor of three to four, approaching four as the interval gets smaller and the curvature across it more even.",
+					"In practice this is the strongest reason to use the closest rows in a table. A table with twice as many rows typically makes straight-line lookups about four times more accurate.",
+				],
+				table: {
+					headers: ["Interval", "Midpoint", "Linear estimate", "True √x", "Error"],
+					rows: [
+						["[4, 8]", "6", "2.414214", "2.449490", "0.035276"],
+						["[4, 6]", "5", "2.224745", "2.236068", "0.011323"],
+						["[4, 5]", "4.5", "2.118034", "2.121320", "0.003286"],
+					],
+				},
+			},
+			{
+				heading: "Which way the error leans",
+				body: [
+					"If the data bends downward between your points (concave, f″ < 0), interpolation underestimates. If it bends upward (convex, f″ > 0), interpolation overestimates. The worked examples elsewhere on this site show both. Water density between 20 °C and 30 °C bends downward, so the [linear interpolation calculator](/linear-interpolation-calculator/) example gives 996.93 kg/m³ against a table value of 997.05. Saturation pressure of steam bends upward, so the [steam table](/steam-table-interpolation-calculator/) example overshoots, at 122.40 kPa against 120.90 kPa.",
+					"Knowing the direction is useful even without numbers. If you need a conservative value, such as a minimum strength or a maximum pressure, you can tell whether the interpolated figure errs on the safe side.",
+				],
+			},
+			{
+				heading: "Checking with a third row",
+				body: [
+					"When you have three evenly spaced rows, the second difference tells you how much the data curves and gives a correction. Take water density at 20, 30 and 40 °C: 998.21, 995.65 and 992.22 kg/m³. The first differences are −2.56 and −3.43, so the second difference is −3.43 − (−2.56) = −0.87.",
+					"Newton's forward-difference formula adds t(t − 1)/2 times the second difference to the straight-line result, where t is the fraction of the way along. At 25 °C, t = 0.5, so the correction is 0.5 × (−0.5) / 2 × (−0.87) = +0.11. The corrected value is 996.93 + 0.11 = 997.04 kg/m³, against a table value of 997.05. One extra row removed almost all of the error.",
+				],
+				code: ["y ≈ y₀ + t × Δy₀ + t(t − 1)/2 × Δ²y₀   where t = (x − x₀) / h"],
+			},
+			{
+				heading: "When to switch methods",
+				body: [
+					"If the error estimate is too large for your purpose, there are three fixes, in order of preference. First, use rows closer to the target if the table has them. Second, if the data spans several orders of magnitude, use [logarithmic interpolation](/logarithmic-interpolation-calculator/), which turns many curves into straight lines. Third, add a curvature correction from a third point as shown above. If the target is outside your data, no error bound applies at all, and the [extrapolation](/interpolation-vs-extrapolation/) caveats take over.",
+				],
+			},
+		],
+		faqs: [
+			{
+				q: "Is linear interpolation accurate?",
+				a: "It is exact for data that is a straight line between the two points and usually very good when the points are close together. The error grows with the square of the gap and with how sharply the data curves.",
+			},
+			{
+				q: "Does linear interpolation overestimate or underestimate?",
+				a: "It underestimates when the data bends downward between the points and overestimates when it bends upward. For data that is a straight line, it is exact.",
+			},
+			{
+				q: "How do I reduce interpolation error?",
+				a: "Use the closest pair of points around the target, switch to logarithmic interpolation for data spanning orders of magnitude, or add a curvature correction using a third data point.",
+			},
+		],
+		related: ["linear-interpolation-calculator", "interpolation-formula", "interpolation-vs-extrapolation", "interpolation-examples"],
+		updated: "2026-11-23",
+		sources: [
+			{ label: "R. L. Burden, J. D. Faires and A. M. Burden, Numerical Analysis, 10th ed., Cengage (interpolation error and Newton difference formulas)" },
+			NIST_WATER,
+		],
 	},
 ];
 

@@ -241,11 +241,18 @@ export const en: Dictionary = {
 		about: {
 			metaTitle: "About – Interpolation Calculator",
 			metaDescription:
-				"Why this interpolation calculator exists, how its results are checked, and who maintains it.",
+				"Who builds and maintains this interpolation calculator, why it exists, and how its results and guides are checked.",
 			heading: "About Interpolation Calculator",
 			intro:
-				"Interpolation Calculator is an independent project that estimates values between known data points using linear, logarithmic, and double (bilinear) interpolation. It shows every step of the calculation, so you can check the answer instead of taking it on trust.",
+				"Interpolation Calculator is an independent project by Sudeepto Jharimunya that estimates values between known data points using linear, logarithmic, and double (bilinear) interpolation. It shows every step of the calculation, so you can check the answer instead of taking it on trust.",
 			sections: [
+				{
+					heading: "Who runs this site",
+					body: [
+						"I'm Sudeepto Jharimunya, a computer science student and developer. I built interpcalc.com because interpolation kept coming up in coursework, and the online tools I found returned a bare number with no way to check it. I write and maintain the calculator, the worked examples and every guide on the site myself.",
+						"The guides are written from the method outward: each one states the formula, works a real example by hand, and checks the result against the calculator and, where the example uses published data, against the reference it came from. Pages list their sources and the date they were last updated.",
+					],
+				},
 				{
 					heading: "Why this site exists",
 					body: [
@@ -268,7 +275,7 @@ export const en: Dictionary = {
 				{
 					heading: "Feedback",
 					body: [
-						"If you find a result that looks wrong, a confusing explanation, or a method you would like added, please get in touch through the Contact page. Reports that include the exact inputs you used are the quickest to investigate and fix.",
+						"If you find a result that looks wrong, a confusing explanation, or a method you would like added, email me at code.sudeepto@gmail.com or use the Contact page. Reports that include the exact inputs you used are the quickest to investigate and fix, and corrections are made to the page itself with a new updated date.",
 					],
 				},
 			],
@@ -383,25 +390,31 @@ export const en: Dictionary = {
 		},
 
 		contact: {
-			metaTitle: "Contact Us – Interpolation Calculator Online",
+			metaTitle: "Contact – Interpolation Calculator",
 			metaDescription:
-				"Get in touch with the Interpolation Calculator Online team with questions, feedback, or bug reports.",
-			heading: "Contact Us",
+				"Contact Sudeepto Jharimunya, who builds and maintains Interpolation Calculator, with questions, corrections, bug reports or feature requests.",
+			heading: "Contact",
 			intro:
-				"Have a question, found a bug, or want to suggest a feature? We'd like to hear from you. Reach out using the email address below.",
+				"Interpolation Calculator is built and maintained by Sudeepto Jharimunya. Questions, corrections, bug reports and ideas for new calculators or guides are all welcome. Email is the best way to reach me.",
 			emailLabel: "Email:",
 			email: "code.sudeepto@gmail.com",
 			sections: [
 				{
-					heading: "Feedback and bug reports",
+					heading: "Reporting a wrong result",
 					body: [
-						"If you notice a calculation that looks incorrect, please include the exact inputs you used and the interpolation mode (linear, logarithmic, or bilinear) so we can reproduce and investigate the issue.",
+						"If a calculation looks incorrect, please include the exact numbers you entered, the mode you used (linear, logarithmic or bilinear) and the answer you expected. With those, I can reproduce the problem and check it against a hand calculation. If you are working from a published table, the name of the table helps too.",
+					],
+				},
+				{
+					heading: "Corrections to the guides",
+					body: [
+						"If you spot an error in a worked example, a formula or a cited value, tell me which page it is on. Confirmed errors are fixed on the page itself, and the page's updated date changes so readers can see it was revised.",
 					],
 				},
 				{
 					heading: "Response time",
 					body: [
-						"We aim to respond to messages within a few business days.",
+						"I read every message and aim to reply within a few days.",
 					],
 				},
 			],

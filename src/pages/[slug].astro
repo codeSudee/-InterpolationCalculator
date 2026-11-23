@@ -3,6 +3,7 @@ import Layout from "../layouts/Layout.astro";
 import InterpolationCalculator from "../components/InterpolationCalculator.astro";
 import { getDictionary } from "../i18n/utils";
 import { landingPages, getLandingPage } from "../data/landing-pages";
+import { author, personJsonLd } from "../data/author";
 
 export function getStaticPaths() {
 	return landingPages.map((page) => ({ params: { slug: page.slug }, props: { page } }));
@@ -12,6 +13,7 @@ const { page } = Astro.props;
 const dict = getDictionary("en");
 const site = Astro.site!;
 const pageUrl = new URL(`/${page.slug}/`, site).toString();
+const updatedLabel = new Date(`${page.updated}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 const related = page.related.map((slug) => getLandingPage(slug)).filter((p) => p !== undefined);
 
 // Splits a paragraph on the [text](/path/) and `code` markup used in landing-page section bodies.
@@ -35,6 +37,18 @@ const jsonLd = [
 		description: page.description,
 		inLanguage: "en",
 		offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "Article",
+		headline: page.h1,
+		description: page.description,
+		url: pageUrl,
+		inLanguage: "en",
+		dateModified: page.updated,
+		author: personJsonLd(),
+		publisher: { "@id": new URL("/#organization", site).toString() },
+		...(page.sources ? { citation: page.sources.map((s) => s.url ?? s.label) } : {}),
 	},
 	{
 		"@context": "https://schema.org",
@@ -69,6 +83,11 @@ const jsonLd = [
 		<h1 class="mt-5 max-w-3xl text-3xl font-semibold tracking-tight text-ink text-balance sm:text-4xl" style="letter-spacing: var(--tracking-display);">
 			{page.h1}
 		</h1>
+		<p class="mt-3 text-sm text-mute">
+			By <a href="/about/" rel="author" class="interactive text-body underline-offset-4 hover:text-ink hover:underline">{author.name}</a>
+			<span aria-hidden="true"> · </span>
+			Updated <time datetime={page.updated}>{updatedLabel}</time>
+		</p>
 		<p class="mt-4 max-w-2xl text-base leading-relaxed text-body sm:text-lg">{page.intro}</p>
 		<p class="mt-3 max-w-2xl text-sm text-mute">{page.presetNote}</p>
 	</section>
@@ -125,6 +144,25 @@ const jsonLd = [
 					</div>
 				))}
 			</div>
+			{page.sources && (
+				<div class="mt-10 border-t border-hairline pt-6">
+					<h2 class="text-base font-semibold tracking-tight text-ink">Sources</h2>
+					<ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-body">
+						{page.sources.map((source) => (
+							<li>
+								{source.url ? (
+									<a href={source.url} rel="noopener" class="interactive text-link underline-offset-4 hover:text-link-deep hover:underline">{source.label}</a>
+								) : (
+									source.label
+								)}
+							</li>
+						))}
+					</ul>
+				</div>
+			)}
+			<p class="mt-6 text-sm leading-relaxed text-mute">
+				Written by <a href="/about/" class="interactive text-link underline-offset-4 hover:text-link-deep hover:underline">{author.name}</a>. Worked examples are checked by hand and against the calculator. Spot an error? <a href="/contact/" class="interactive text-link underline-offset-4 hover:text-link-deep hover:underline">Let me know</a> and it will be corrected.
+			</p>
 		</div>
 	</section>
 

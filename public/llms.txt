@@ -1,6 +1,6 @@
 # Interpolation Calculator
 
-> A free, browser-based interpolation calculator. It estimates values between known data points using linear, logarithmic or double (bilinear) interpolation and shows every step of the working. Calculations run client-side; inputs are never sent to a server. Maintained as an independent project; contact code.sudeepto@gmail.com.
+> A free, browser-based interpolation calculator. It estimates values between known data points using linear, logarithmic or double (bilinear) interpolation and shows every step of the working. Calculations run client-side; inputs are never sent to a server. Written and maintained by Sudeepto Jharimunya, a computer science student and developer; contact code.sudeepto@gmail.com.
 
 ## Calculators and guides
 
@@ -15,6 +15,9 @@
 - [Interpolation vs extrapolation](https://interpcalc.com/interpolation-vs-extrapolation/): the differences, with a worked example of the error
 - [How to interpolate](https://interpcalc.com/how-to-interpolate/): the method as four steps, with worked examples
 - [Interpolation in Excel](https://interpcalc.com/interpolation-in-excel/): formulas for two points, whole tables, logarithmic and double interpolation
+- [Interpolation examples](https://interpcalc.com/interpolation-examples/): eight worked problems with full solutions
+- [Linear interpolation in Python](https://interpcalc.com/linear-interpolation-python/): numpy.interp, SciPy and pandas, with tested code
+- [Linear interpolation accuracy](https://interpcalc.com/linear-interpolation-error/): the error bound, which way the error leans, and a three-point check
 
 ## About the site
 
@@ -22,4 +25,4 @@
 - [Privacy Policy](https://interpcalc.com/privacy/)
 - [Contact](https://interpcalc.com/contact/)
 
-The home page is also available in German, Spanish, French, Italian, Japanese, Korean and Portuguese under /de/, /es/, /fr/, /it/, /ja/, /ko/ and /pt/.
+The home page (not the guides or legal pages) is also available in German, Spanish, French, Italian, Japanese, Korean and Portuguese under /de/, /es/, /fr/, /it/, /ja/, /ko/ and /pt/.
