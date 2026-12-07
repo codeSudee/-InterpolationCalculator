@@ -51,7 +51,7 @@ const li = "text-sm leading-relaxed text-body sm:text-base";
 								decoding="async"
 							/>
 							<p class="text-sm leading-relaxed text-body sm:text-base">
-								Hi, I'm Sudeepto. I live in Bengaluru, India, and I'm studying computer science at BMS Institute of Technology and Management. I build small, fast web tools that do one job well. I built this calculator and I write every guide on the site.
+								Hi, I'm Sudeepto. I'm a computer science student, and I like building small web tools that load fast and do one job. I built this calculator, and I write every guide on the site myself.
 							</p>
 						</div>
 						<!-- TODO(owner): add the real moment you first needed interpolation (a class, a lab, a project). Never invent one. -->
@@ -69,20 +69,20 @@ const li = "text-sm leading-relaxed text-body sm:text-base";
 					<div>
 						<h2 class={h2}>What you'll find here</h2>
 						<ul class="mt-3 list-disc space-y-2 pl-5">
-							<li class={li}><strong class="text-ink">The calculator.</strong> Three methods on the <a href="/" class={link}>home page</a>, with dedicated pages for <a href="/linear-interpolation-calculator/" class={link}>linear</a>, <a href="/logarithmic-interpolation-calculator/" class={link}>logarithmic</a> and <a href="/bilinear-interpolation-calculator/" class={link}>bilinear</a> interpolation.</li>
-							<li class={li}><strong class="text-ink">Specific jobs.</strong> Reading values between rows of a <a href="/steam-table-interpolation-calculator/" class={link}>steam table</a>, finding x when you know y with <a href="/inverse-interpolation-calculator/" class={link}>inverse interpolation</a>, and going past your data with <a href="/extrapolation-calculator/" class={link}>extrapolation</a>.</li>
-							<li class={li}><strong class="text-ink">Learning it properly.</strong> <a href="/interpolation-formula/" class={link}>The formula</a>, <a href="/how-to-interpolate/" class={link}>how to interpolate by hand</a>, <a href="/interpolation-examples/" class={link}>worked examples</a>, <a href="/interpolation-vs-extrapolation/" class={link}>interpolation vs extrapolation</a> and <a href="/linear-interpolation-error/" class={link}>how big the error can get</a>.</li>
-							<li class={li}><strong class="text-ink">Doing it in your own tools.</strong> Step-by-step guides for <a href="/interpolation-in-excel/" class={link}>Excel</a> and <a href="/linear-interpolation-python/" class={link}>Python</a>.</li>
+							<li class={li}>The calculator, with all three methods on the <a href="/" class={link}>home page</a> and separate pages for <a href="/linear-interpolation-calculator/" class={link}>linear</a>, <a href="/logarithmic-interpolation-calculator/" class={link}>logarithmic</a> and <a href="/bilinear-interpolation-calculator/" class={link}>bilinear</a> interpolation.</li>
+							<li class={li}>Tools for specific jobs: reading values between rows of a <a href="/steam-table-interpolation-calculator/" class={link}>steam table</a>, finding x when you know y with <a href="/inverse-interpolation-calculator/" class={link}>inverse interpolation</a>, and going past your data with <a href="/extrapolation-calculator/" class={link}>extrapolation</a>.</li>
+							<li class={li}>Guides for learning it properly: <a href="/interpolation-formula/" class={link}>the formula</a>, <a href="/how-to-interpolate/" class={link}>how to interpolate by hand</a>, <a href="/interpolation-examples/" class={link}>worked examples</a>, <a href="/interpolation-vs-extrapolation/" class={link}>interpolation vs extrapolation</a> and <a href="/linear-interpolation-error/" class={link}>how big the error can get</a>.</li>
+							<li class={li}>Step-by-step guides for doing it yourself in <a href="/interpolation-in-excel/" class={link}>Excel</a> and <a href="/linear-interpolation-python/" class={link}>Python</a>.</li>
 						</ul>
 					</div>
 
 					<div>
 						<h2 class={h2}>How I check the guides</h2>
 						<p class={p}>
-							Every guide starts with the question someone typed into a search box, answers it near the top, and then works a real example step by step. Before a page goes up, I recompute each number in it separately and run it through the calculator as well. The Python examples are run, not just written. When an example uses published data, like a steam table, I compare it with the source and list that source at the bottom of the page.
+							Every guide starts with the question someone typed into a search box, answers it near the top, and then works a real example step by step. Before a page goes up, I recompute each number in it separately and run it through the calculator as well. I run every Python example before it goes up. When an example uses published data, like a steam table, I compare it with the source and list that source at the bottom of the page.
 						</p>
 						<p class={p}>
-							The calculator itself refuses to guess. If both x values are equal, or a logarithmic input is zero or negative, it tells you why it can't answer instead of printing a nonsense number. If your target sits outside your data, the result is marked as extrapolated so you know it's less certain.
+							The calculator won't guess, either. If both x values are equal, or a logarithmic input is zero or negative, it tells you why it can't answer instead of printing a nonsense number. If your target sits outside your data, the result is marked as extrapolated so you know it's less certain.
 						</p>
 						<p class={p}>
 							Each guide shows the date it was last updated. When I fix a mistake, I fix it on the page itself and change that date.
