@@ -1,11 +1,18 @@
 // @ts-check
+import { readdirSync, readFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
 import sitemap from '@astrojs/sitemap';
 import { landingPages } from './src/data/landing-pages.ts';
 
-// Real last-change dates, known only for the landing pages (see src/data/landing-pages.ts).
+// Real last-change dates, known only for the landing pages (see src/data/landing-pages.ts) and blog posts.
 const lastmodByUrl = new Map(landingPages.map((p) => [`https://interpcalc.com/${p.slug}/`, p.updated]));
+const blogDir = new URL('./src/content/blog/', import.meta.url);
+for (const file of readdirSync(blogDir).filter((f) => f.endsWith('.md'))) {
+	const text = readFileSync(new URL(file, blogDir), 'utf8');
+	const date = text.match(/^updated: *["']?(\d{4}-\d{2}-\d{2})/m)?.[1] ?? text.match(/^published: *["']?(\d{4}-\d{2}-\d{2})/m)?.[1];
+	if (date) lastmodByUrl.set(`https://interpcalc.com/blog/${file.replace(/\.md$/, '')}/`, date);
+}
 
 // https://astro.build/config
 export default defineConfig({
@@ -17,6 +24,8 @@ export default defineConfig({
 			prefixDefaultLocale: false,
 		},
 	},
+	// Code blocks in posts are formulas, so they use the site's own plain style.
+	markdown: { syntaxHighlight: false },
 	vite: {
 		plugins: [tailwindcss()],
 	},

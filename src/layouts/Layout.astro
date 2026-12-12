@@ -138,6 +138,11 @@ const currentYear = new Date().getFullYear();
 					>
 						{dict.header.navFaq}
 					</a>
+					{locale === "en" && (
+						<a href="/blog/" class="interactive hidden rounded-md px-3 py-2 text-sm font-medium text-body hover:bg-hairline-soft hover:text-ink sm:inline-block">
+							Blog
+						</a>
+					)}
 
 					<div class="relative">
 						<button
@@ -218,6 +223,7 @@ const currentYear = new Date().getFullYear();
 					</nav>
 				)}
 				<nav class="flex flex-wrap gap-x-7 gap-y-2.5">
+					{locale === "en" && <a href="/blog/" class="interactive text-body hover:text-ink">Blog</a>}
 					<a href={getRelativeLocaleUrl(locale, "about")} class="interactive text-body hover:text-ink">
 						{dict.footer.navAbout}
 					</a>

@@ -5,7 +5,7 @@
 //   - long paragraphs copied across indexable pages
 //   - duplicate <title> or meta description between indexable pages
 //   - indexable pages missing from the sitemap, or noindexed pages listed in it
-//   - guide pages without a byline/updated date, or missing from public/llms.txt
+//   - guide pages and blog posts without a byline/date, or guides missing from public/llms.txt
 //
 // Usage: node scripts/check-content.mjs [distDir]
 
@@ -18,7 +18,9 @@ const SITE = "https://interpcalc.com";
 // Minimum words of real body text on an indexable page. Legal/utility pages get a lower floor.
 const MIN_WORDS = 500;
 const MIN_WORDS_UTILITY = 150;
-const UTILITY_PATHS = new Set(["/about/", "/privacy/", "/terms/", "/contact/"]);
+// /blog/ is a list of links to posts, so it gets the utility floor; each post must meet MIN_WORDS.
+const UTILITY_PATHS = new Set(["/about/", "/privacy/", "/terms/", "/contact/", "/blog/"]);
+const MIN_WORDS_HOME = 2000;
 // A paragraph this long appearing on two indexable pages counts as copied content.
 const DUP_PARAGRAPH_WORDS = 30;
 
@@ -84,7 +86,7 @@ const errors = [];
 // 1. Thin pages
 for (const p of indexable) {
 	const words = countWords(stripTags(p.body));
-	const floor = UTILITY_PATHS.has(p.path) ? MIN_WORDS_UTILITY : MIN_WORDS;
+	const floor = p.path === "/" ? MIN_WORDS_HOME : UTILITY_PATHS.has(p.path) ? MIN_WORDS_UTILITY : MIN_WORDS;
 	p.words = words;
 	if (words < floor) errors.push(`${p.path}: only ${words} words of body text (minimum ${floor}). Add real content or noindex it.`);
 }
@@ -141,9 +143,14 @@ for (const slug of guideSlugs) {
 	if (!llms.includes(`${SITE}/${slug}/`)) errors.push(`/${slug}/: not listed in public/llms.txt`);
 }
 
+for (const p of pages.filter((x) => /^\/blog\/.+/.test(x.path))) {
+	if (!/rel="author"/.test(p.html) || !/<time datetime=/.test(p.html)) errors.push(`${p.path}: missing author byline or date`);
+}
+if (!llms.includes(`${SITE}/blog/`)) errors.push("/blog/: not listed in public/llms.txt");
+
 const thinnest = [...indexable].sort((a, b) => a.words - b.words).slice(0, 5);
 console.log(`check-content: ${indexable.length} indexable pages, ${pages.length - indexable.length} noindexed.`);
-console.log(`  Thinnest: ${thinnest.map((p) => `${p.path} (${p.words})`).join(", ")}`);
+console.log(`  Homepage: ${indexable.find((p) => p.path === "/")?.words} words. Thinnest: ${thinnest.map((p) => `${p.path} (${p.words})`).join(", ")}`);
 
 if (errors.length) {
 	console.error(`\ncheck-content: ${errors.length} problem(s) found:\n${errors.map((e) => `  ✗ ${e}`).join("\n")}\n`);

@@ -1,0 +1,46 @@
+---
+import { getCollection } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { formatDate } from "../../lib/date";
+
+const posts = (await getCollection("blog")).sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf());
+
+const title = "Interpolation Blog: Worked Answers to Real Questions";
+const description = "Posts that answer one interpolation question at a time, from grouped-data medians to IRR, with every step and number worked out.";
+const jsonLd = [
+	{
+		"@context": "https://schema.org",
+		"@type": "Blog",
+		name: title,
+		description,
+		url: new URL("/blog/", Astro.site).toString(),
+		inLanguage: "en",
+		publisher: { "@id": new URL("/#organization", Astro.site).toString() },
+	},
+];
+---
+
+<Layout locale="en" title={title} description={description} currentPath="blog" alternates={false} jsonLd={jsonLd}>
+	<section class="container-page py-14 sm:py-20">
+		<div class="mx-auto max-w-3xl">
+			<h1 class="text-3xl font-semibold tracking-tight text-ink text-balance sm:text-4xl" style="letter-spacing: var(--tracking-display);">Interpolation blog</h1>
+			<p class="mt-4 text-base leading-relaxed text-body sm:text-lg">
+				Each post takes one question people search for and works it through with real numbers. You get the formula, a full example you can repeat by hand or in the <a href="/#calculator" class="interactive text-link underline underline-offset-4 hover:text-link-deep">calculator</a>, and the places where the method goes wrong. I recompute the numbers in each post with a script before it goes up, and list any source it relies on.
+			</p>
+			<p class="mt-3 text-sm leading-relaxed text-body sm:text-base">
+				New to the topic? Start with <a href="/how-to-interpolate/" class="interactive text-link underline underline-offset-4 hover:text-link-deep">how to interpolate</a>, which covers the method in four steps, then try the <a href="/interpolation-examples/" class="interactive text-link underline underline-offset-4 hover:text-link-deep">worked examples</a>. If there is a question you would like answered here, <a href="/contact/" class="interactive text-link underline underline-offset-4 hover:text-link-deep">send it to me</a>.
+			</p>
+			<ul class="mt-10 divide-y divide-hairline border-t border-hairline">
+				{posts.map((post) => (
+					<li class="py-7">
+						<h2 class="text-lg font-semibold tracking-tight text-ink sm:text-xl">
+							<a href={`/blog/${post.id}/`} class="interactive underline-offset-4 hover:text-link-deep hover:underline">{post.data.title}</a>
+						</h2>
+						<p class="mt-1.5 text-sm text-mute"><time datetime={post.data.published.toISOString().slice(0, 10)}>{formatDate(post.data.published)}</time></p>
+						<p class="mt-2.5 text-sm leading-relaxed text-body sm:text-base">{post.data.description}</p>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+</Layout>

@@ -22,6 +22,10 @@ A free, browser-based interpolation calculator. Enter known data points and inst
 - TypeScript for the interpolation engine
 - [Cloudflare Workers](https://workers.cloudflare.com/) — deployment via Wrangler
 
+## Adding a blog post
+
+Create `src/content/blog/<url-slug>.md` with `title` (65 characters or fewer), `description` (160 or fewer) and `published` (YYYY-MM-DD) in the frontmatter, plus `sources` when the post uses published data. The post appears on `/blog/` and in the sitemap by itself. `npm run build` fails if it has fewer than 500 words or copies a paragraph from another page.
+
 ## Project Structure
 
 ```text

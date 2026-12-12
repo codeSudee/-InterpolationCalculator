@@ -1,0 +1,88 @@
+---
+import { getCollection, render } from "astro:content";
+import Layout from "../../layouts/Layout.astro";
+import { author, personJsonLd } from "../../data/author";
+import { formatDate } from "../../lib/date";
+
+export async function getStaticPaths() {
+	return (await getCollection("blog")).map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { title, description, published, updated, sources } = post.data;
+const { Content } = await render(post);
+const others = (await getCollection("blog", (p) => p.id !== post.id))
+	.sort((a, b) => b.data.published.valueOf() - a.data.published.valueOf())
+	.slice(0, 3);
+
+const site = Astro.site!;
+const pageUrl = new URL(`/blog/${post.id}/`, site).toString();
+const iso = (date: Date) => date.toISOString().slice(0, 10);
+const link = "interactive text-link underline-offset-4 hover:text-link-deep hover:underline";
+
+const jsonLd = [
+	{
+		"@context": "https://schema.org",
+		"@type": "BlogPosting",
+		headline: title,
+		description,
+		url: pageUrl,
+		inLanguage: "en",
+		datePublished: iso(published),
+		dateModified: iso(updated ?? published),
+		author: personJsonLd(),
+		publisher: { "@id": new URL("/#organization", site).toString() },
+		...(sources ? { citation: sources.map((s) => s.url ?? s.label) } : {}),
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ "@type": "ListItem", position: 1, name: "Interpolation Calculator", item: new URL("/", site).toString() },
+			{ "@type": "ListItem", position: 2, name: "Blog", item: new URL("/blog/", site).toString() },
+			{ "@type": "ListItem", position: 3, name: title, item: pageUrl },
+		],
+	},
+];
+---
+
+<Layout locale="en" title={title} description={description} currentPath={`blog/${post.id}`} alternates={false} jsonLd={jsonLd}>
+	<article class="container-page py-10 sm:py-14">
+		<div class="mx-auto max-w-3xl">
+			<nav aria-label="Breadcrumb" class="text-sm text-mute">
+				<ol class="flex flex-nowrap items-center gap-x-2">
+					<li class="shrink-0"><a href="/" class="interactive whitespace-nowrap underline-offset-4 hover:text-ink hover:underline">Calculator</a></li>
+					<li aria-hidden="true" class="shrink-0">/</li>
+					<li class="shrink-0"><a href="/blog/" class="interactive underline-offset-4 hover:text-ink hover:underline">Blog</a></li>
+					<li aria-hidden="true" class="shrink-0">/</li>
+					<li aria-current="page" class="min-w-0 truncate text-body">{title}</li>
+				</ol>
+			</nav>
+			<h1 class="mt-5 text-3xl font-semibold tracking-tight text-ink text-balance sm:text-4xl" style="letter-spacing: var(--tracking-display);">{title}</h1>
+			<p class="mt-3 text-sm text-mute">
+				By <a href="/about/" rel="author" class="interactive text-body underline-offset-4 hover:text-ink hover:underline">{author.name}</a>
+				<span aria-hidden="true"> · </span>
+				<time datetime={iso(published)}>{formatDate(published)}</time>
+				{updated && <Fragment><span aria-hidden="true"> · </span>Updated <time datetime={iso(updated)}>{formatDate(updated)}</time></Fragment>}
+			</p>
+			<div class="prose-site mt-8"><Content /></div>
+			{sources && (
+				<div class="mt-10 border-t border-hairline pt-6">
+					<h2 class="text-base font-semibold tracking-tight text-ink">Sources</h2>
+					<ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-body">
+						{sources.map((s) => <li>{s.url ? <a href={s.url} rel="noopener" class={link}>{s.label}</a> : s.label}</li>)}
+					</ul>
+				</div>
+			)}
+			<p class="mt-8 text-sm leading-relaxed text-mute">Spot an error? <a href="/contact/" class={link}>Let me know</a> and it will be corrected.</p>
+			{others.length > 0 && (
+				<div class="mt-10 border-t border-hairline pt-6">
+					<h2 class="text-base font-semibold tracking-tight text-ink">More from the blog</h2>
+					<ul class="mt-3 space-y-2 text-sm">
+						{others.map((p) => <li><a href={`/blog/${p.id}/`} class={link}>{p.data.title}</a></li>)}
+					</ul>
+				</div>
+			)}
+		</div>
+	</article>
+</Layout>

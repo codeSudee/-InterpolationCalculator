@@ -159,17 +159,10 @@ export const en: Dictionary = {
 				],
 			},
 			{
-				heading: "Choosing a method",
-				body: [
-					"Use linear interpolation when the known points are close together and the data looks roughly straight between them. This covers most table lookups. Use logarithmic interpolation when the x values span a wide range (for example 1 to 1,000) and the data plots as a straight line on a logarithmic x-axis. Use double interpolation whenever the value depends on two inputs at once and you are reading from a grid.",
-					"If you are unsure, plot a few neighbouring table values. Points that lie on a straight line on ordinary axes suit linear interpolation. Points that only straighten out when x is plotted on a log scale suit logarithmic interpolation.",
-				],
-			},
-			{
 				heading: "Accuracy and common mistakes",
 				body: [
-					"Linear interpolation is exact only when the data really is a straight line. For a curved function f, the error is at most (x₂ − x₁)² / 8 multiplied by the largest value of |f″| between the two points. In practice, this means halving the spacing between your known points cuts the worst-case error to about a quarter. When a table offers finer rows near your target, use them.",
-					"The most frequent mistakes are mixing up which value belongs to x₁ and which to x₂, mixing units (for example kPa in one row and bar in another), and reading Q₁₂ and Q₂₁ from the wrong cells of a 2D table. Estimating outside the known range is also risky. The calculator labels those results as extrapolated because the assumed straight line or curve may not continue beyond your data.",
+					"Linear interpolation is exact only when the data really is a straight line. For a curved function f, the error is at most (x₂ − x₁)² / 8 multiplied by the largest value of |f″| between the two points. The more sharply the data curves between your two points, the larger that limit is.",
+					"In a 2D table, the most frequent mistake is swapping Q₁₂ and Q₂₁, which puts two corners in each other's place. Read each corner by its row and column headings before you type it in. Estimating outside the known range is also risky. The calculator labels those results as extrapolated because the assumed straight line or curve may not continue beyond your data.",
 				],
 			},
 		],

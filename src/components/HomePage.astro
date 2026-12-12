@@ -5,6 +5,7 @@ import { getDictionary, localizedPath } from "../i18n/utils";
 import type { Locale } from "../i18n/languages";
 import { landingPages } from "../data/landing-pages";
 import { personJsonLd } from "../data/author";
+import { Content as HomeGuide } from "./home-guide.md";
 
 interface Props {
 	locale: Locale;
@@ -256,6 +257,13 @@ if (locale === "en") {
 					</li>
 				))}
 			</ul>
+		</section>
+	)}
+
+	<!-- English-only guide, written in Markdown (home-guide.md). Not machine-translated into the other locales. -->
+	{locale === "en" && (
+		<section data-reveal class="container-page py-12 sm:py-16">
+			<div class="prose-site mx-auto max-w-3xl"><HomeGuide /></div>
 		</section>
 	)}
 
