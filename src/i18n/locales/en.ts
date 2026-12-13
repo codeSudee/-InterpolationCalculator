@@ -277,7 +277,7 @@ export const en: Dictionary = {
 		privacy: {
 			metaTitle: "Privacy Policy – Interpolation Calculator",
 			metaDescription:
-				"What information interpcalc.com collects, how Google Analytics and Google AdSense cookies are used, and how to opt out. Calculator inputs never leave your browser.",
+				"What information interpcalc.com collects, how its analytics and Google AdSense cookies are used, and how to opt out. Calculator inputs never leave your browser.",
 			heading: "Privacy Policy",
 			intro:
 				"This Privacy Policy explains what information interpcalc.com (\"this site\", \"we\") collects when you visit, how it is used, and the choices you have.",
@@ -292,6 +292,7 @@ export const en: Dictionary = {
 					heading: "Analytics",
 					body: [
 						"This site uses Google Analytics to understand aggregate usage, such as which pages are visited, the approximate country visitors come from, and the type of device and browser used. Google Analytics uses cookies and collects standard technical data, such as your IP address, to produce these reports. It does not receive the values you enter into the calculator. You can prevent Google Analytics from collecting data by installing the Google Analytics Opt-out Browser Add-on (tools.google.com/dlpage/gaoptout).",
+						"The site also uses two smaller analytics services. DataFast (datafa.st) sets cookies holding a random visitor ID, kept for up to a year, and a session ID that lasts 30 minutes. Trafficfolio (trafficfolio.com) keeps a random ID in your browser's local storage and does nothing if your browser sends a Do Not Track signal. Both record the pages you view, the site that referred you and your screen or window size. Neither receives the values you enter into the calculator.",
 					],
 				},
 				{
@@ -305,7 +306,7 @@ export const en: Dictionary = {
 				{
 					heading: "Cookies and local storage",
 					body: [
-						"Apart from the analytics and advertising cookies described above, the site stores a single preference in your browser's local storage: your light or dark theme choice. You can block or delete cookies and local storage at any time through your browser settings. The calculator will continue to work.",
+						"Apart from the analytics and advertising storage described above, the site stores a single preference in your browser's local storage: your light or dark theme choice. You can block or delete cookies and local storage at any time through your browser settings. The calculator will continue to work.",
 					],
 				},
 				{

@@ -47,6 +47,11 @@ const NIST_WATER = {
 	url: "https://webbook.nist.gov/chemistry/fluid/",
 };
 
+const IAPWS_IF97 = {
+	label: "IAPWS R7-97(2012): Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam",
+	url: "https://www.iapws.org/relguide/IF97-Rev.html",
+};
+
 export const landingPages: LandingPage[] = [
 	{
 		slug: "linear-interpolation-calculator",
@@ -303,9 +308,27 @@ export const landingPages: LandingPage[] = [
 				],
 			},
 			{
+				heading: "Worked example: superheated steam at 240 kPa and 220 °C",
+				body: [
+					"Your table has pages for 200 kPa and 300 kPa, with rows at 200 °C and 250 °C. You need specific volume v and enthalpy h at 240 kPa and 220 °C, so both inputs fall between listed values. The table below has the four corners.",
+					"Temperature first. 220 °C is (220 − 200) / 50 = 0.4 of the way between the rows. At 200 kPa, h = 2870.7 + 0.4 × (2971.2 − 2870.7) = 2910.9 kJ/kg. At 300 kPa, h = 2865.9 + 0.4 × (2967.9 − 2865.9) = 2906.7 kJ/kg. Then pressure: 240 kPa is 0.4 of the way from 200 to 300, so h = 2910.9 + 0.4 × (2906.7 − 2910.9) = 2909.2 kJ/kg. The reference value is 2909.3.",
+					"The same steps for volume give 1.1279 m³/kg at 200 kPa and 0.7484 m³/kg at 300 kPa, and 1.1279 + 0.4 × (0.7484 − 1.1279) = 0.9761 m³/kg. To check it in the calculator, open the Double (bilinear) tab and enter x₁ = 200, x₂ = 250, y₁ = 200, y₂ = 300 with targets x = 220 and y = 240.",
+				],
+				table: {
+					headers: ["State", "v (m³/kg)", "h (kJ/kg)"],
+					rows: [
+						["200 kPa, 200 °C", "1.0805", "2870.7"],
+						["200 kPa, 250 °C", "1.1989", "2971.2"],
+						["300 kPa, 200 °C", "0.71642", "2865.9"],
+						["300 kPa, 250 °C", "0.79644", "2967.9"],
+					],
+				},
+			},
+			{
 				heading: "Where the error comes from",
 				body: [
-					"Specific volume of superheated steam falls roughly in proportion to 1/P, which is a curve, so a straight line between widely spaced pressures overestimates it. Tables with finer spacing near your state give better answers. Whenever the table offers a closer row, use it.",
+					"In that example the enthalpy was almost exact, but the true volume at 240 kPa and 220 °C is 0.9383 m³/kg, so the interpolated 0.9761 is 4% too high. The arithmetic is the same for both. Enthalpy barely changes with pressure here, while volume falls roughly in proportion to 1/P, which is a curve, and a straight line between two pressures sits above it.",
+					"There is a simple fix. Density, which is 1/v, rises almost in a straight line with pressure. Turn the four volumes into densities (0.9255, 0.8341, 1.3958 and 1.2556 kg/m³), interpolate those to get 1.0693 kg/m³, and convert back: 1 / 1.0693 = 0.9352 m³/kg. The error drops from 4% to 0.3% with the same four table entries. Do this for specific volume whenever your two pressures are far apart.",
 				],
 			},
 		],
@@ -324,8 +347,8 @@ export const landingPages: LandingPage[] = [
 			},
 		],
 		related: ["bilinear-interpolation-calculator", "linear-interpolation-calculator", "interpolation-formula"],
-		updated: "2026-11-23",
-		sources: [NIST_WATER, { label: "IAPWS R7-97(2012): Industrial Formulation 1997 for the Thermodynamic Properties of Water and Steam", url: "https://www.iapws.org/relguide/IF97-Rev.html" }],
+		updated: "2026-12-13",
+		sources: [NIST_WATER, IAPWS_IF97],
 	},
 	{
 		slug: "extrapolation-calculator",
@@ -360,9 +383,25 @@ export const landingPages: LandingPage[] = [
 				],
 			},
 			{
+				heading: "Worked example: air density above your last data point",
+				body: [
+					"The standard atmosphere gives an air density of 1.225 kg/m³ at sea level and 1.112 kg/m³ at 1000 m. Suppose those are your only two values and you need the density higher up. The line through them loses 0.113 kg/m³ for every 1000 m. The last column fits a line to ln(density) instead, which assumes density falls by the same percentage for every 1000 m.",
+					"At 2000 m the straight line is less than 1% low. At 5000 m it is 10% low, and at 10,000 m, where airliners cruise, it has lost three quarters of the true value. It reaches zero at about 10,800 m, and past that it predicts a negative density. The logarithmic version holds up much better because real density falls by a nearly constant percentage, but it still drifts to 13% too high at 10,000 m.",
+					"You can spot this kind of failure without knowing the true values. Ask what the line predicts far out, and whether that could happen. A negative density, a population of zero or an efficiency above 100% tells you the line stopped being a fair model somewhere before that point.",
+				],
+				table: {
+					headers: ["Altitude", "True density (kg/m³)", "Straight line", "Line through ln(y)"],
+					rows: [
+						["2000 m", "1.007", "0.999", "1.009"],
+						["5000 m", "0.736", "0.660", "0.755"],
+						["10,000 m", "0.413", "0.095", "0.465"],
+					],
+				},
+			},
+			{
 				heading: "Better options when you have more data",
 				body: [
-					"If you have more than two points, fit a trend line using all of them rather than relying on two. If you know the physics, use a model that matches it. If your data grows by a roughly constant factor per step in x, the [logarithmic interpolation calculator](/logarithmic-interpolation-calculator/) is a better fit than a straight line, as long as all x values are positive.",
+					"If you have more than two points, fit a trend line using all of them rather than relying on two. If you know the physics, use a model that matches it. If y changes by a roughly constant factor for each equal step in x, enter ln(y) in the y fields and raise e to the result, as in the air density table above. If y changes by a constant amount each time x is multiplied by a fixed factor, use the [logarithmic interpolation calculator](/logarithmic-interpolation-calculator/).",
 				],
 			},
 		],
@@ -381,7 +420,8 @@ export const landingPages: LandingPage[] = [
 			},
 		],
 		related: ["interpolation-vs-extrapolation", "linear-interpolation-calculator", "logarithmic-interpolation-calculator", "interpolation-formula"],
-		updated: "2026-11-03",
+		updated: "2026-12-13",
+		sources: [{ label: "ISO 2533:1975, Standard Atmosphere (air density values)" }],
 	},
 	{
 		slug: "interpolation-formula",
@@ -421,6 +461,28 @@ export const landingPages: LandingPage[] = [
 					"To go the other way and find x for a given y, solve the same equation for x: x = x₁ + (y − y₁) × (x₂ − x₁) / (y₂ − y₁). The [inverse interpolation](/inverse-interpolation-calculator/) page shows how to do this with the calculator by swapping the roles of x and y.",
 				],
 			},
+			{
+				heading: "One pair of points, three versions",
+				body: [
+					"Here are the same two points, (1, 5) and (4, 11), put through each version. Only the fraction t changes between the first two rows.",
+					"The linear and logarithmic answers differ at x = 2 because the two versions disagree about where 2 sits between 1 and 4. On an ordinary scale it is a third of the way. On a log scale it is halfway, since 1 to 2 and 2 to 4 are both a doubling. Neither formula knows which is right for your data. You decide that by looking at how the values behave.",
+				],
+				table: {
+					headers: ["Version", "Question", "Working", "Answer"],
+					rows: [
+						["Linear", "y at x = 2", "t = (2 − 1) / (4 − 1) = 1/3, then 5 + (1/3) × 6", "7"],
+						["Logarithmic", "y at x = 2", "t = ln 2 / ln 4 = 1/2, then 5 + (1/2) × 6", "8"],
+						["Inverse (linear)", "x at y = 9", "1 + (9 − 5) × (4 − 1) / (11 − 5)", "3"],
+					],
+				},
+			},
+			{
+				heading: "Where people slip when using it",
+				body: [
+					"The subscripts have to stay together. If you pair x₁ with y₂ by accident, the line slopes the wrong way: (1, 11) and (4, 5) give 7 at x = 3, where the correct answer is 9. That wrong answer still lies between 5 and 11, so it looks believable. Check the fraction as well. 3 is two thirds of the way from 1 to 4, so y has to be two thirds of the way from 5 to 11, which is 9.",
+					"The other slip is dividing by the wrong gap. The x gap goes on the bottom, because the slope is the change in y for each unit of x. If your table's units are °C and kPa, the slope comes out in kPa per °C, and multiplying by degrees leaves kPa. When the units don't cancel to the unit of y, the fraction is upside down.",
+				],
+			},
 		],
 		faqs: [
 			{
@@ -437,7 +499,7 @@ export const landingPages: LandingPage[] = [
 			},
 		],
 		related: ["how-to-interpolate", "linear-interpolation-calculator", "inverse-interpolation-calculator", "bilinear-interpolation-calculator", "logarithmic-interpolation-calculator"],
-		updated: "2026-11-03",
+		updated: "2026-12-13",
 	},
 	{
 		slug: "inverse-interpolation-calculator",
@@ -451,22 +513,30 @@ export const landingPages: LandingPage[] = [
 			"Sometimes the question runs backwards: you know the output and want the input that produces it. This is inverse interpolation. You can do it with the linear calculator by swapping which quantity goes in the x fields. The calculator below is preloaded with a worked sensor example.",
 		preset: {
 			mode: "linear",
-			values: { "lin-x1": "20", "lin-y1": "0.5", "lin-x2": "70", "lin-y2": "2.5", "lin-x": "45" },
+			values: { "lin-x1": "0.5", "lin-y1": "20", "lin-x2": "2.5", "lin-y2": "70", "lin-x": "1.8" },
 		},
-		presetNote: "Preloaded: temperatures 20 °C and 70 °C entered as x, with sensor voltages 0.5 V and 2.5 V entered as y.",
+		presetNote: "Preloaded: sensor voltages 0.5 V and 2.5 V entered as x, with temperatures 20 °C and 70 °C entered as y, to find the temperature at 1.8 V.",
 		reserve: "min-h-[29.5rem] sm:min-h-[26rem]",
 		sections: [
 			{
 				heading: "Running the calculator in reverse",
 				body: [
-					"Suppose a temperature sensor outputs 0.5 V at 20 °C and 2.5 V at 70 °C, and you want the voltage at which the temperature is 45 °C. The calculator takes x as the known quantity and returns y, so enter the temperatures in the x fields and the voltages in the y fields. Then enter 45 as the target x.",
-					"The slope is (2.5 − 0.5) / (70 − 20) = 0.04 V per °C, and the result is 0.5 + (45 − 20) × 0.04 = 1.5 V. The roles of the columns are a matter of labelling only: the calculator treats whichever column you place in x as the input.",
+					"A calibration sheet says a temperature sensor outputs 0.5 V at 20 °C and 2.5 V at 70 °C. Your meter reads 1.8 V. What is the temperature? The sheet lists voltage for each temperature, and you need to read it the other way.",
+					"The calculator always takes x as the known quantity and returns y. You know the voltage, so put the voltages in the x fields and the temperatures in the y fields, then enter 1.8 as the target. The slope is (70 − 20) / (2.5 − 0.5) = 25 °C per volt, and the result is 20 + (1.8 − 0.5) × 25 = 52.5 °C.",
+					"To check it, run the lookup forwards. At 52.5 °C the sheet's line gives 0.5 + (52.5 − 20) × 0.04 = 1.8 V, which is the reading you started with.",
 				],
 			},
 			{
 				heading: "The inverse formula",
 				body: [
 					"Written directly, the inverse form solves the line equation for x: x = x₁ + (y − y₁) × (x₂ − x₁) / (y₂ − y₁). Here y is the value you know, and the result is the x that produces it. For two points this is the exact inverse of the line through them, so putting the result back into the forward formula returns your original value.",
+				],
+			},
+			{
+				heading: "Worked example: boiling temperature from pressure",
+				body: [
+					"At what temperature does water boil when the pressure is 3.00 kPa? A saturation table lists 2.3392 kPa at 20 °C and 4.2467 kPa at 30 °C, so the pressure you know falls between two rows. With pressure as x and temperature as y, the straight-line answer is 20 + (3.00 − 2.3392) × 10 / (4.2467 − 2.3392) = 23.46 °C.",
+					"Saturation pressure climbs almost exponentially with temperature, so temperature is close to a straight line against ln(pressure). Enter the same five numbers in the Logarithmic tab of the [logarithmic interpolation calculator](/logarithmic-interpolation-calculator/) and you get 24.17 °C. The IAPWS-IF97 equation gives 24.08 °C. The straight line missed by 0.62 °C and the logarithmic version by 0.09 °C, from the same two table rows.",
 				],
 			},
 			{
@@ -491,7 +561,8 @@ export const landingPages: LandingPage[] = [
 			},
 		],
 		related: ["interpolation-formula", "linear-interpolation-calculator", "logarithmic-interpolation-calculator"],
-		updated: "2026-11-03",
+		updated: "2026-12-13",
+		sources: [IAPWS_IF97],
 	},
 	{
 		slug: "interpolation-vs-extrapolation",
@@ -766,7 +837,7 @@ export const landingPages: LandingPage[] = [
 				heading: "Example 3: the median of grouped data",
 				body: [
 					"Statistics courses use interpolation to estimate a median when only class counts are known. Suppose 50 students' marks are grouped in classes 10 wide, 18 students scored below 30, and 12 students scored from 30 to 40. The 25th student, the median, falls in the 30–40 class.",
-					"The median is 25 − 18 = 7 students into a class of 12, so it sits 7/12 of the way through that class: 30 + (7 / 12) × 10 = 35.83. This is the textbook formula L + ((n/2 − CF) / f) × w, and it is ordinary linear interpolation on the cumulative count. It assumes marks are spread evenly within the class.",
+					"The median is 25 − 18 = 7 students into a class of 12, so it sits 7/12 of the way through that class: 30 + (7 / 12) × 10 = 35.83. This is the textbook formula L + ((n/2 − CF) / f) × w, and it is ordinary linear interpolation on the cumulative count. It assumes marks are spread evenly within the class. For quartiles and other percentiles, see [interpolating grouped data](/blog/linear-interpolation-median-quartiles/).",
 				],
 				code: ["median ≈ L + ((n/2 − CF) / f) × w = 30 + ((25 − 18) / 12) × 10 = 35.83"],
 			},
@@ -834,7 +905,7 @@ export const landingPages: LandingPage[] = [
 			},
 		],
 		related: ["how-to-interpolate", "linear-interpolation-calculator", "inverse-interpolation-calculator", "bilinear-interpolation-calculator", "linear-interpolation-error"],
-		updated: "2026-11-23",
+		updated: "2026-12-13",
 		sources: [
 			{ label: "ISO 2533:1975, Standard Atmosphere (air density values in Example 2)" },
 		],

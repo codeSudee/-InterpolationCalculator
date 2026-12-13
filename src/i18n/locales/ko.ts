@@ -291,6 +291,7 @@ export const ko: Dictionary = {
 					heading: "분석",
 					body: [
 						"본 사이트는 Google Analytics를 사용하여 어떤 페이지가 방문되는지, 방문자가 대략 어느 나라에서 오는지, 사용된 기기와 브라우저 유형은 무엇인지 등 전체적인 이용 현황을 파악합니다. Google Analytics는 이러한 보고서를 만들기 위해 쿠키를 사용하고 IP 주소와 같은 표준 기술 데이터를 수집합니다. 계산기에 입력한 값은 수신하지 않습니다. Google Analytics 옵트아웃 브라우저 부가기능(tools.google.com/dlpage/gaoptout)을 설치하면 Google Analytics의 데이터 수집을 막을 수 있습니다.",
+						"본 사이트는 두 가지 소규모 분석 서비스도 사용합니다. DataFast(datafa.st)는 최대 1년간 보관되는 임의의 방문자 ID와 30분간 유지되는 세션 ID를 쿠키에 저장합니다. Trafficfolio(trafficfolio.com)는 임의의 ID를 브라우저의 로컬 저장소에 저장하며, 브라우저가 Do Not Track 신호를 보내면 작동하지 않습니다. 두 서비스 모두 방문한 페이지, 유입된 사이트, 화면 또는 창 크기를 기록합니다. 계산기에 입력한 값은 수신하지 않습니다.",
 					],
 				},
 				{

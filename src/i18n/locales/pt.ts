@@ -292,6 +292,7 @@ export const pt: Dictionary = {
 					heading: "Análise",
 					body: [
 						"Este site utiliza o Google Analytics para compreender a utilização agregada, como quais as páginas visitadas, o país aproximado de onde provêm os visitantes e o tipo de dispositivo e navegador utilizado. O Google Analytics utiliza cookies e recolhe dados técnicos padrão, como o seu endereço IP, para produzir estes relatórios. Não recebe os valores que introduz na calculadora. Pode impedir que o Google Analytics recolha dados instalando o suplemento do navegador para desativação do Google Analytics (tools.google.com/dlpage/gaoptout).",
+						"O site utiliza também dois serviços de análise mais pequenos. O DataFast (datafa.st) define cookies com um ID de visitante aleatório, guardado até um ano, e um ID de sessão que dura 30 minutos. O Trafficfolio (trafficfolio.com) guarda um ID aleatório no armazenamento local do seu navegador e não faz nada se o navegador enviar o sinal Do Not Track. Ambos registam as páginas visitadas, o site de origem e o tamanho do ecrã ou da janela. Nenhum recebe os valores que introduz na calculadora.",
 					],
 				},
 				{
