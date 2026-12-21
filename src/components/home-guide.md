@@ -9,7 +9,7 @@ Here is one to try. A pump chart lists a head of 42.0 m at a flow of 15 L/s and 
 
 ## Which tab fits your table
 
-Look at how the numbers move from one row to the next, then match them to a line in this table.
+Look at how the numbers move from one row to the next, then match them to a line in this table. If the idea is new to you, [what is interpolation](/blog/what-is-interpolation/) compares six methods on one set of data.
 
 | What your table looks like | What to use | Typical case |
 | --- | --- | --- |

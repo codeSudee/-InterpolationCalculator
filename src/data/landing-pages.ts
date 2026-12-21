@@ -755,7 +755,7 @@ export const landingPages: LandingPage[] = [
 				heading: "When to use each",
 				body: [
 					"Use [linear interpolation](/linear-interpolation-calculator/) whenever you have known values on both sides of your target, such as adjacent rows in a table. If the data curves, tighten the gap between the points or use a method that matches its shape, such as [logarithmic interpolation](/logarithmic-interpolation-calculator/).",
-					"Use the [extrapolation calculator](/extrapolation-calculator/) only when you have no data at the target and can give a reason to expect the trend to continue. Extending a short way past the data is often reasonable. Extending by several times the spacing between your points deserves real caution, and more data or a physical model is the better choice if either is available.",
+					"Use the [extrapolation calculator](/extrapolation-calculator/) only when you have no data at the target and can give a reason to expect the trend to continue. Extending a short way past the data is often reasonable. Extending by several times the spacing between your points deserves real caution, and more data or a physical model is the better choice if either is available. The post on [extrapolation in statistics](/blog/what-is-extrapolation-in-statistics/) shows a regression with an R² of 0.998 missing by 13.6 cm outside its data.",
 				],
 			},
 		],
