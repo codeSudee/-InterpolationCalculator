@@ -2,7 +2,7 @@ import type { Dictionary } from "../dictionary";
 
 export const es: Dictionary = {
 	meta: {
-		title: "Interpolación online – Calculadora lineal, logarítmica y doble",
+		title: "Calculadora de interpolación online: lineal, logarítmica y doble",
 		description:
 			"Calculadora de interpolación online y gratis: lineal, logarítmica o doble (bilineal). Muestra la fórmula y cada paso del cálculo. Sin registro.",
 	},

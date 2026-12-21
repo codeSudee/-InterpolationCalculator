@@ -423,7 +423,7 @@ export const landingPages: LandingPage[] = [
 		slug: "extrapolation-calculator",
 		nav: "Extrapolation calculator",
 		blurb: "Extend a line past your two known points, with the caveats.",
-		title: "Extrapolation Calculator – Linear Extrapolation Beyond Data",
+		title: "Linear Extrapolation Calculator: Extend a Line Past Your Data",
 		description:
 			"Free linear extrapolation calculator: extend a line past two known points to estimate y outside your data, with the formula, steps and caveats.",
 		h1: "Extrapolation Calculator",
@@ -520,7 +520,7 @@ export const landingPages: LandingPage[] = [
 				heading: "The weighted-average form",
 				body: [
 					"Define t = (x − x₁) / (x₂ − x₁), the fraction of the way from x₁ to x₂. Then y = (1 − t) × y₁ + t × y₂. At x₁ the fraction is 0 and the result is y₁, at x₂ it is 1 and the result is y₂, and between them the result blends the two.",
-					"In the example, t = (3 − 1) / (4 − 1) = 2/3, so y = (1/3) × 5 + (2/3) × 11 = 27/3 = 9, the same answer. Interpolation corresponds to t between 0 and 1. A t outside that range means [extrapolation](/extrapolation-calculator/).",
+					"In the example, t = (3 − 1) / (4 − 1) = 2/3, so y = (1/3) × 5 + (2/3) × 11 = 27/3 = 9, the same answer. Interpolation corresponds to t between 0 and 1. A t outside that range means extrapolation, which the [linear extrapolation calculator](/extrapolation-calculator/) covers.",
 				],
 			},
 			{
@@ -755,7 +755,7 @@ export const landingPages: LandingPage[] = [
 				heading: "When to use each",
 				body: [
 					"Use [linear interpolation](/linear-interpolation-calculator/) whenever you have known values on both sides of your target, such as adjacent rows in a table. If the data curves, tighten the gap between the points or use a method that matches its shape, such as [logarithmic interpolation](/logarithmic-interpolation-calculator/).",
-					"Use [extrapolation](/extrapolation-calculator/) only when you have no data at the target and can give a reason to expect the trend to continue. Extending a short way past the data is often reasonable. Extending by several times the spacing between your points deserves real caution, and more data or a physical model is the better choice if either is available.",
+					"Use the [extrapolation calculator](/extrapolation-calculator/) only when you have no data at the target and can give a reason to expect the trend to continue. Extending a short way past the data is often reasonable. Extending by several times the spacing between your points deserves real caution, and more data or a physical model is the better choice if either is available.",
 				],
 			},
 		],
@@ -813,7 +813,7 @@ export const landingPages: LandingPage[] = [
 				heading: "Worked example: reading between table rows",
 				body: [
 					"This illustrative calibration table has no row for 62 °C, so the reading has to be estimated from the rows either side.",
-					"The target is (62 − 50) / (70 − 50) = 0.6 of the way along. The gap between the readings is 3.10 − 2.40 = 0.70 V, and 0.6 × 0.70 = 0.42 V. Adding that to the lower reading gives 2.40 + 0.42 = 2.82 V, which lies between the two rows as it should.",
+					"The target is (62 − 50) / (70 − 50) = 0.6 of the way along. The gap between the readings is 3.10 − 2.40 = 0.70 V, and 0.6 × 0.70 = 0.42 V. Adding that to the lower reading gives 2.40 + 0.42 = 2.82 V, which lies between the two rows as it should. To look up a value from your own table, use the [linear interpolation calculator](/linear-interpolation-calculator/).",
 				],
 				table: {
 					headers: ["Temperature (°C)", "Sensor output (V)"],
@@ -854,7 +854,7 @@ export const landingPages: LandingPage[] = [
 			{
 				heading: "When a straight line is not enough",
 				body: [
-					"Straight-line interpolation works best when the two points are close together. If x spans several orders of magnitude, use [logarithmic interpolation](/logarithmic-interpolation-calculator/). If the value depends on two inputs, as in a superheated [steam table](/steam-table-interpolation-calculator/), use [bilinear (double) interpolation](/bilinear-interpolation-calculator/). If your target is beyond the data, you are [extrapolating](/interpolation-vs-extrapolation/), and the result deserves more caution. For a spreadsheet version, see [interpolation in Excel](/interpolation-in-excel/).",
+					"Straight-line interpolation works best when the two points are close together. If x spans several orders of magnitude, use [logarithmic interpolation](/logarithmic-interpolation-calculator/). If the value depends on two inputs, as in a superheated [steam table](/steam-table-interpolation-calculator/), use [bilinear (double) interpolation](/bilinear-interpolation-calculator/). If your target is beyond the data, you are [extrapolating](/interpolation-vs-extrapolation/), and the result deserves more caution. The [linear extrapolation calculator](/extrapolation-calculator/) has a worked example. For a spreadsheet version, see [interpolation in Excel](/interpolation-in-excel/).",
 				],
 			},
 		],
@@ -918,7 +918,7 @@ export const landingPages: LandingPage[] = [
 				heading: "Interpolating anywhere in a table",
 				body: [
 					"To avoid picking the rows by hand, let `MATCH` find them. Using this table in `A2:B5` with the target in `E1`, the first formula below needs Excel 2021 or Microsoft 365. The second works from Excel 2016 onward.",
-					"Column A must be sorted in ascending order, because `MATCH` with a match type of 1 relies on it. The target must be at or above the first x value and below the last one. A target outside that range returns an error, which is useful, since it stops you extrapolating by accident.",
+					"Column A must be sorted in ascending order, because `MATCH` with a match type of 1 relies on it. The target must be at or above the first x value and below the last one. A target outside that range returns an error, which is useful, since it stops you extrapolating by accident. If you do need a value past the last row, use the [extrapolation calculator](/extrapolation-calculator/).",
 				],
 				table: {
 					headers: ["A: Temperature (°C)", "B: Density of water (kg/m³, approx.)"],
@@ -1028,7 +1028,7 @@ export const landingPages: LandingPage[] = [
 				heading: "Example 1: a textbook question",
 				body: [
 					"Question: a function has f(2) = 7 and f(5) = 16. Estimate f(3) by linear interpolation.",
-					"The slope between the two points is (16 − 7) / (5 − 2) = 3. The target is 1 unit past x = 2, so f(3) ≈ 7 + 1 × 3 = 10. A quick sanity check: 3 is a third of the way from 2 to 5, and 10 is a third of the way from 7 to 16.",
+					"The slope between the two points is (16 − 7) / (5 − 2) = 3. The target is 1 unit past x = 2, so f(3) ≈ 7 + 1 × 3 = 10. A quick sanity check: 3 is a third of the way from 2 to 5, and 10 is a third of the way from 7 to 16. The [linear interpolation calculator](/linear-interpolation-calculator/) shows the same working for any two points.",
 				],
 			},
 			{

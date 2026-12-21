@@ -26,3 +26,6 @@ pnpm-debug.log*
 # Kiro CLI tool configs
 .agents/
 .kiro/
+
+# SEO working notes (Search Console data, drafts); this repo is public
+seo/
