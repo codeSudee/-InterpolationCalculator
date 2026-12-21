@@ -7,6 +7,7 @@ import { landingPages } from './src/data/landing-pages.ts';
 
 // Real last-change dates, known only for the landing pages (see src/data/landing-pages.ts) and blog posts.
 const lastmodByUrl = new Map(landingPages.map((p) => [`https://interpcalc.com/${p.slug}/`, p.updated]));
+lastmodByUrl.set('https://interpcalc.com/table-interpolation-calculator/', '2026-12-21'); // keep in step with `updated` in that page
 const blogDir = new URL('./src/content/blog/', import.meta.url);
 for (const file of readdirSync(blogDir).filter((f) => f.endsWith('.md'))) {
 	const text = readFileSync(new URL(file, blogDir), 'utf8');

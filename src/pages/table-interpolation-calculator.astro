@@ -1,0 +1,355 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getLandingPage } from "../data/landing-pages";
+import { author, personJsonLd } from "../data/author";
+import { parseTable, parseTargets, lookup, resultsHtml, summary } from "../lib/table-interpolation";
+
+const slug = "table-interpolation-calculator";
+const updated = "2026-12-21";
+const h1 = "Table interpolation calculator";
+const title = "Table Interpolation Calculator: Paste a Table, Look Up Many Values";
+const description =
+	"Paste a two-column table from Excel, Google Sheets or a PDF and interpolate any number of x values at once. Each result shows the two rows it used.";
+
+// NIST ITS-90 Type K reference table, every 100 °C from 0 to 500 °C, voltage first so a reading in mV gives °C.
+const exampleTable = "EMF (mV)\tTemperature (°C)\n0.000\t0\n4.096\t100\n8.138\t200\n12.209\t300\n16.397\t400\n20.644\t500";
+const exampleTargets = "2.5\n10.5\n16.397\n22";
+
+// The example is rendered at build time, so the result is there before any script runs and nothing shifts.
+const table = parseTable(exampleTable);
+const targets = parseTargets(exampleTargets);
+if (!table.ok || !targets.ok) throw new Error("table-interpolation-calculator: example data does not parse");
+const exampleResults = targets.values.map((x) => lookup(table.rows, x));
+
+const site = Astro.site!;
+const pageUrl = new URL(`/${slug}/`, site).toString();
+const updatedLabel = new Date(`${updated}T00:00:00Z`).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
+
+const faqs = [
+	{
+		q: "Can I find x for a known y?",
+		a: "Yes. Swap the columns so y comes first, then enter the y values you know. This gives one answer only while y keeps rising or keeps falling. If y goes up and then down, pick the interval you want and use the inverse interpolation calculator on those two rows.",
+	},
+	{
+		q: "How do I get the results back into Excel?",
+		a: "Press Copy results and paste into any cell. The data arrives as seven tab-separated columns: x, y, the result type, then the two rows used as x1, y1, x2 and y2. Exact matches leave x2 and y2 empty.",
+	},
+	{
+		q: "Is there a limit on table size?",
+		a: "There is no fixed limit. Each lookup uses a binary search, so a 10,000-row table with 1,000 x values still updates as you type.",
+	},
+	{
+		q: "Is my data uploaded anywhere?",
+		a: "No. The table is read and calculated by JavaScript in your browser, and nothing you paste is sent to a server or saved.",
+	},
+];
+
+const sources = [
+	{ label: "NIST Standard Reference Database 60, ITS-90 Thermocouple Database: Type K reference table (°C, mV, 0 °C reference junction)", url: "https://its90.nist.gov/downloadFiles/type_k.tab.txt" },
+	{ label: "Burns, G. W., Scroger, M. G., Strouse, G. F., Croarkin, M. C. and Guthrie, W. F. (1993). Temperature-Electromotive Force Reference Functions and Tables for the Letter-Designated Thermocouple Types Based on the ITS-90. NIST Monograph 175.", url: "https://doi.org/10.6028/NIST.MONO.175" },
+	{ label: "SciPy reference: interpolation (scipy.interpolate), including CubicSpline and PchipInterpolator", url: "https://docs.scipy.org/doc/scipy/reference/interpolate.html" },
+];
+
+const related = ["linear-interpolation-calculator", "inverse-interpolation-calculator", "interpolation-in-excel", "linear-interpolation-python", "linear-interpolation-error"]
+	.map((s) => getLandingPage(s))
+	.filter((p) => p !== undefined);
+
+const jsonLd = [
+	{
+		"@context": "https://schema.org",
+		"@type": "WebApplication",
+		name: h1,
+		url: pageUrl,
+		applicationCategory: "UtilitiesApplication",
+		operatingSystem: "Any (runs in browser)",
+		description,
+		inLanguage: "en",
+		offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "Article",
+		headline: h1,
+		description,
+		url: pageUrl,
+		inLanguage: "en",
+		dateModified: updated,
+		author: personJsonLd(),
+		publisher: { "@id": new URL("/#organization", site).toString() },
+		citation: sources.map((s) => s.url),
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "BreadcrumbList",
+		itemListElement: [
+			{ "@type": "ListItem", position: 1, name: "Interpolation Calculator", item: new URL("/", site).toString() },
+			{ "@type": "ListItem", position: 2, name: h1, item: pageUrl },
+		],
+	},
+	{
+		"@context": "https://schema.org",
+		"@type": "FAQPage",
+		mainEntity: faqs.map((faq) => ({ "@type": "Question", name: faq.q, acceptedAnswer: { "@type": "Answer", text: faq.a } })),
+	},
+];
+
+const h2 = "text-xl font-semibold tracking-tight text-ink sm:text-2xl";
+const para = "mt-3 text-sm leading-relaxed text-body sm:text-base";
+const link = "interactive text-link underline underline-offset-4 hover:text-link-deep";
+const textarea =
+	"interactive block w-full min-w-0 resize-y rounded-md border border-hairline bg-canvas-elevated px-3.5 py-2.5 font-mono text-[13px] leading-relaxed text-ink placeholder:text-faint hover:border-mute/50 focus:outline-none focus-visible:border-link focus-visible:ring-2 focus-visible:ring-link-soft";
+---
+
+<Layout locale="en" title={title} description={description} currentPath={slug} alternates={false} jsonLd={jsonLd}>
+	<section class="container-page pt-10 sm:pt-14">
+		<nav aria-label="Breadcrumb" class="text-sm text-mute">
+			<ol class="flex flex-nowrap items-center gap-x-2">
+				<li class="shrink-0"><a href="/" class="interactive whitespace-nowrap underline-offset-4 hover:text-ink hover:underline">Interpolation Calculator</a></li>
+				<li aria-hidden="true" class="shrink-0">/</li>
+				<li aria-current="page" class="min-w-0 truncate text-body">{h1}</li>
+			</ol>
+		</nav>
+		<h1 class="mt-5 max-w-3xl text-3xl font-semibold tracking-tight text-ink text-balance sm:text-4xl" style="letter-spacing: var(--tracking-display);">{h1}</h1>
+		<p class="mt-3 text-sm text-mute">
+			By <a href="/about/" rel="author" class="interactive text-body underline-offset-4 hover:text-ink hover:underline">{author.name}</a>
+			<span aria-hidden="true"> · </span>
+			Updated <time datetime={updated}>{updatedLabel}</time>
+		</p>
+		<p class="mt-4 max-w-2xl text-base leading-relaxed text-body sm:text-lg">
+			Paste a two-column table and look up as many x values as you need. Each value is read off the straight line between the rows on either side of it, and every result shows which rows it came from.
+		</p>
+		<p class="mt-3 max-w-2xl text-sm text-mute">
+			Loaded with six rows of the NIST ITS-90 table for a Type K thermocouple, voltage first, so a meter reading in millivolts gives a temperature in °C. Replace it with your own data.
+		</p>
+	</section>
+
+	<div class="py-10 sm:py-12">
+		<section id="calculator" class="container-page" aria-label="Table interpolation calculator">
+			<div class="card-surface rounded-lg shadow-md">
+				<div class="grid gap-0 p-5 sm:p-7 lg:grid-cols-2 lg:gap-10">
+					<div class="min-w-0 space-y-5">
+						<div>
+							<label for="tbl-data" class="mb-1.5 block text-xs font-medium text-body">Table: x in the first column, y in the second</label>
+							<textarea id="tbl-data" rows="9" wrap="off" spellcheck="false" autocomplete="off" aria-describedby="tbl-data-hint" class={textarea} placeholder={"x\ty\n1\t10\n2\t15"}>{exampleTable}</textarea>
+							<p id="tbl-data-hint" class="mt-1.5 text-xs leading-relaxed text-mute">From Excel, Google Sheets, a CSV file or a PDF. Tabs, commas, semicolons or spaces between columns; a header row is skipped.</p>
+						</div>
+						<div>
+							<label for="tbl-targets" class="mb-1.5 block text-xs font-medium text-body">x values to look up</label>
+							<textarea id="tbl-targets" rows="4" spellcheck="false" autocomplete="off" aria-describedby="tbl-targets-hint" class:list={[textarea, "border-ink/20"]} placeholder="1.5">{exampleTargets}</textarea>
+							<p id="tbl-targets-hint" class="mt-1.5 text-xs leading-relaxed text-mute">One per line, or separated by commas.</p>
+						</div>
+						<button
+							type="button"
+							id="tbl-clear"
+							class="interactive rounded-md border border-hairline px-3.5 py-2 text-sm font-medium text-body hover:bg-hairline-soft hover:text-ink active:scale-95"
+						>
+							Clear both boxes
+						</button>
+					</div>
+
+					<div class="mt-7 min-w-0 lg:mt-0">
+						<div class="min-h-[22rem] rounded-md border border-hairline bg-hairline-soft p-5 sm:p-6">
+							<div class="flex items-center justify-between gap-3">
+								<p class="mono-eyebrow text-mute">Results</p>
+								<button
+									type="button"
+									id="tbl-copy"
+									class="interactive invisible rounded-md border border-hairline bg-canvas-elevated px-3 py-1.5 text-xs font-medium text-body hover:text-ink active:scale-95"
+								>
+									Copy results
+								</button>
+							</div>
+							<p id="tbl-status" class="mt-2 min-h-5 text-xs text-mute" aria-live="polite">{summary(table, exampleResults)}</p>
+							<span id="tbl-copy-status" class="sr-only" aria-live="polite"></span>
+							<p id="tbl-empty" class="mt-3 hidden text-sm text-mute">Paste a table and enter at least one x value.</p>
+							<div id="tbl-error" class="mt-3 hidden rounded-md border border-error/20 bg-error-soft px-3.5 py-2.5 text-sm text-error-deep" role="alert"></div>
+							<div id="tbl-results" class="mt-3 overflow-x-auto" set:html={resultsHtml(exampleResults)} />
+						</div>
+					</div>
+				</div>
+			</div>
+		</section>
+	</div>
+
+	<section class="container-page py-10 sm:py-14">
+		<div class="mx-auto max-w-3xl space-y-9">
+			<div>
+				<h2 class={h2} style="letter-spacing: var(--tracking-heading);">How to paste your table</h2>
+				<p class={para}>
+					Put x in the first column and y in the second, then paste. Tabs from Excel or Google Sheets, commas or semicolons from a CSV file, and spaces from a PDF all work. A first line of column names is skipped.
+				</p>
+				<p class={para}>
+					Rows can be in any order, because the calculator sorts them by x before it looks anything up. Blank lines are ignored. Any other line that is not exactly two numbers stops the calculation, and the message gives its line number so you can find it. The usual causes are a unit typed into a cell (12 mm instead of 12), a third column, or a footnote copied along with the data.
+				</p>
+				<p class={para}>
+					Use a point as the decimal separator. If your spreadsheet writes 1,5 for one and a half, replace the commas with points before you copy, or each comma will be read as a column break. The typographic minus sign (−) that PDFs use is converted for you.
+				</p>
+				<p class={para}>
+					Whichever column comes first is treated as x. NIST lists the Type K table with temperature first; the example swaps the columns because a meter gives you the voltage.
+				</p>
+			</div>
+
+			<div>
+				<h2 class={h2} style="letter-spacing: var(--tracking-heading);">How the rows are chosen</h2>
+				<p class={para}>For each x you enter, the calculator finds the last row with a smaller x and the first row with a larger one, then reads y off the straight line between those two points:</p>
+				<pre class="mt-4 whitespace-pre-wrap break-words rounded-md border border-hairline bg-hairline-soft px-3.5 py-2.5 font-mono text-xs leading-relaxed text-ink"><code>y = y1 + (x - x1) × (y2 - y1) / (x2 - x1)</code></pre>
+				<p class={para}>
+					If x equals a row exactly, you get that row's y back unchanged and the result is marked Exact match. If x falls below the first row or above the last, nothing brackets it on one side, so the tool continues the line through the two end rows and marks the result Extrapolated. Treat those numbers with care, since the table says nothing about what happens past its edge.
+				</p>
+				<p class={para}>
+					Two rows with the same x and the same y are merged. The same x with different y values is an error, since the table would give two answers for one input; it usually means two data sets were pasted together or a value was mistyped.
+				</p>
+			</div>
+
+			<div>
+				<h2 class={h2} style="letter-spacing: var(--tracking-heading);">Worked example: a 10.5 mV reading</h2>
+				<p class={para}>Say your meter shows 10.5 mV across a Type K thermocouple whose reference junction sits at 0 °C. In the example table, 10.5 falls between 8.138 mV (200 °C) and 12.209 mV (300 °C).</p>
+				<ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-body sm:text-base">
+					<li>Fraction of the way across the interval: (10.5 - 8.138) / (12.209 - 8.138) = 2.362 / 4.071 = 0.5802.</li>
+					<li>Temperature span of the interval: 300 - 200 = 100 °C.</li>
+					<li>Result: 200 + 0.5802 × 100 = 258.02 °C.</li>
+				</ol>
+				<p class={para}>
+					NIST's full table, which steps by 1 °C, lists 10.480 mV at 258 °C and 10.520 mV at 259 °C, which puts the reading at about 258.5 °C. Rows 100 °C apart left the estimate about 0.48 °C low. The other preloaded values behave the same way: 2.5 mV gives 61.04 °C against about 61.5 °C from the fine table, and 22 mV, which lies past the last row, extrapolates to 531.93 °C against about 531.8 °C.
+				</p>
+				<p class={para}>
+					If the reference junction is not at 0 °C, which is the normal case for a probe wired to a meter at room temperature, add the table voltage for the junction temperature to your reading before you look it up. At 25 °C that is 1.000 mV.
+				</p>
+			</div>
+
+			<div>
+				<h2 class={h2} style="letter-spacing: var(--tracking-heading);">How close together the rows need to be</h2>
+				<p class={para}>
+					A lookup like this is only as good as the spacing of the table. Checked against the NIST 1 °C table between 0 and 500 °C, Type K rows 100 °C apart give errors of up to 0.65 °C, with the worst case near 34 °C. Rows 50 °C apart cut that to 0.29 °C, and rows 10 °C apart keep it under 0.03 °C, which is about the size of the table's own rounding to 0.001 mV.
+				</p>
+				<p class={para}>
+					So when the answer matters, paste the finest table you have. The error is largest where the curve bends most; <a href="/linear-interpolation-error/" class={link}>linear interpolation accuracy</a> shows how to estimate it from three rows.
+				</p>
+			</div>
+
+			<div>
+				<h2 class={h2} style="letter-spacing: var(--tracking-heading);">When straight lines between rows are the wrong model</h2>
+				<p class={para}>Joining neighbouring rows with straight lines assumes the data changes at a steady rate between them. Some tables break that assumption:</p>
+				<ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-body sm:text-base">
+					<li>Data that grows by a constant ratio, such as vapour pressure against temperature or anything drawn on log axes, is closer to straight in logarithms. Use the <a href="/logarithmic-interpolation-calculator/" class={link}>logarithmic interpolation calculator</a>, or take the logarithm of a column in your spreadsheet before pasting and convert the answer back.</li>
+					<li>Tables with two inputs, such as superheated steam by pressure and temperature, need <a href="/bilinear-interpolation-calculator/" class={link}>bilinear interpolation</a> across both axes.</li>
+					<li>Step tables, such as tax brackets, postage rates or price breaks, hold one value until the next row starts. Interpolating them produces numbers that never apply. Take the row at or below x instead; in Excel, VLOOKUP with its last argument set to TRUE does that on a sorted table.</li>
+					<li>Sparse rows on a strongly curved function call for a cubic spline, or PCHIP when the curve must not overshoot. SciPy has both (CubicSpline and PchipInterpolator); <a href="/linear-interpolation-python/" class={link}>linear interpolation in Python</a> covers the setup.</li>
+					<li>Noisy measurements are better fitted with a line or curve, because a method that passes exactly through every point copies the noise into your answers.</li>
+				</ul>
+			</div>
+		</div>
+
+		<div class="mx-auto mt-10 max-w-3xl border-t border-hairline pt-6">
+			<h2 class="text-base font-semibold tracking-tight text-ink">Sources</h2>
+			<ul class="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-body">
+				{sources.map((source) => (
+					<li><a href={source.url} rel="noopener" class="interactive text-link underline-offset-4 hover:text-link-deep hover:underline">{source.label}</a></li>
+				))}
+			</ul>
+			<p class="mt-6 text-sm leading-relaxed text-mute">
+				Written by <a href="/about/" class="interactive text-link underline-offset-4 hover:text-link-deep hover:underline">{author.name}</a>. The worked example and error figures were recomputed from the NIST table and checked against the calculator. Spot an error? <a href="/contact/" class="interactive text-link underline-offset-4 hover:text-link-deep hover:underline">Let me know</a> and it will be corrected.
+			</p>
+		</div>
+	</section>
+
+	<section class="container-page py-10 sm:py-14">
+		<div class="mx-auto max-w-3xl">
+			<h2 class={h2} style="letter-spacing: var(--tracking-heading);">Frequently asked questions</h2>
+			<div class="mt-6 divide-y divide-hairline rounded-lg border border-hairline">
+				{faqs.map((item) => (
+					<details class="group px-5 py-4 first:rounded-t-lg last:rounded-b-lg open:bg-hairline-soft/60 sm:px-6">
+						<summary class="interactive flex cursor-pointer list-none items-center justify-between gap-4 text-sm font-medium text-ink marker:content-none">
+							{item.q}
+							<span class="flex size-5 shrink-0 items-center justify-center text-mute transition-transform duration-200 ease-[var(--ease-standard)] group-open:rotate-45" aria-hidden="true">+</span>
+						</summary>
+						<p class="mt-2.5 text-sm leading-relaxed text-body">{item.a}</p>
+					</details>
+				))}
+			</div>
+		</div>
+	</section>
+
+	<section class="container-page pb-14 pt-6 sm:pb-20">
+		<div class="mx-auto max-w-3xl">
+			<h2 class="text-base font-semibold tracking-tight text-ink">Related calculators and guides</h2>
+			<ul class="mt-3 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+				{related.map((r) => (
+					<li><a href={`/${r.slug}/`} class="interactive text-link underline-offset-4 hover:text-link-deep hover:underline">{r.nav}</a></li>
+				))}
+				<li><a href="/" class="interactive text-link underline-offset-4 hover:text-link-deep hover:underline">All three methods on the home page</a></li>
+			</ul>
+		</div>
+	</section>
+</Layout>
+
+<script>
+	import { parseTable, parseTargets, lookup, resultsHtml, summary, toTsv, type Lookup } from "../lib/table-interpolation";
+
+	const data = document.getElementById("tbl-data") as HTMLTextAreaElement;
+	const targets = document.getElementById("tbl-targets") as HTMLTextAreaElement;
+	const status = document.getElementById("tbl-status")!;
+	const copyStatus = document.getElementById("tbl-copy-status")!;
+	const empty = document.getElementById("tbl-empty")!;
+	const error = document.getElementById("tbl-error")!;
+	const results = document.getElementById("tbl-results")!;
+	const copy = document.getElementById("tbl-copy") as HTMLButtonElement;
+	let current: Lookup[] = [];
+
+	function show(state: "empty" | "error" | "results", message = "") {
+		empty.classList.toggle("hidden", state !== "empty");
+		error.classList.toggle("hidden", state !== "error");
+		results.classList.toggle("hidden", state !== "results");
+		copy.disabled = state !== "results";
+		copy.classList.toggle("opacity-50", copy.disabled);
+		if (state === "error") error.textContent = message;
+		if (state !== "results") {
+			status.textContent = "";
+			current = [];
+		}
+	}
+
+	function compute() {
+		if (data.value.trim() === "" || targets.value.trim() === "") return show("empty");
+		const table = parseTable(data.value);
+		if (!table.ok) return show("error", table.error);
+		const xs = parseTargets(targets.value);
+		if (!xs.ok) return show("error", xs.error);
+		current = xs.values.map((x) => lookup(table.rows, x));
+		results.innerHTML = resultsHtml(current);
+		status.textContent = summary(table, current);
+		show("results");
+	}
+
+	data.addEventListener("input", compute);
+	targets.addEventListener("input", compute);
+
+	document.getElementById("tbl-clear")!.addEventListener("click", () => {
+		data.value = "";
+		targets.value = "";
+		compute();
+		data.focus();
+	});
+
+	let resetLabel: ReturnType<typeof setTimeout> | undefined;
+	copy.addEventListener("click", async () => {
+		if (current.length === 0) return;
+		let message = "Copied";
+		try {
+			await navigator.clipboard.writeText(toTsv(current));
+		} catch {
+			message = "Copy blocked";
+		}
+		copy.textContent = message;
+		copyStatus.textContent = message === "Copied" ? "Results copied as tab-separated text." : "The browser blocked copying. Select the results and copy them by hand.";
+		clearTimeout(resetLabel);
+		resetLabel = setTimeout(() => {
+			copy.textContent = "Copy results";
+			copyStatus.textContent = "";
+		}, 2000);
+	});
+
+	copy.classList.remove("invisible");
+	// The browser may restore edited textarea contents on back/forward navigation.
+	compute();
+</script>

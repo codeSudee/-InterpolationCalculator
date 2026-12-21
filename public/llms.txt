@@ -18,6 +18,7 @@
 - [Interpolation examples](https://interpcalc.com/interpolation-examples/): eight worked problems with full solutions
 - [Linear interpolation in Python](https://interpcalc.com/linear-interpolation-python/): numpy.interp, SciPy and pandas, with tested code
 - [Linear interpolation accuracy](https://interpcalc.com/linear-interpolation-error/): the error bound, which way the error leans, and a three-point check
+- [Table interpolation calculator](https://interpcalc.com/table-interpolation-calculator/): paste a two-column table, look up many x values at once
 - [Blog](https://interpcalc.com/blog/): posts that each answer one interpolation question with worked numbers
 
 ## About the site

@@ -49,7 +49,7 @@ These checks take less than a minute and find most typing mistakes.
 
 In thermodynamics you use it on [steam tables](/steam-table-interpolation-calculator/), because no printed table lists every temperature and pressure. In a statistics class it gives you the [median and quartiles of grouped data](/blog/linear-interpolation-median-quartiles/), where the original values are gone and only the class counts remain. Finance courses use it to [estimate an IRR from two NPVs](/blog/irr-linear-interpolation-formula/) without a spreadsheet.
 
-If you have hundreds of lookups, typing them in one at a time is the wrong job for this page. The guides to [interpolation in Excel](/interpolation-in-excel/) and [linear interpolation in Python](/linear-interpolation-python/) have formulas and code you can copy and run over a whole column.
+If you have a long table and several values to look up, paste it into the [table interpolation calculator](/table-interpolation-calculator/), which finds the right pair of rows for each value. For hundreds of lookups inside a spreadsheet or a script, the guides to [interpolation in Excel](/interpolation-in-excel/) and [linear interpolation in Python](/linear-interpolation-python/) have formulas and code you can copy and run over a whole column.
 
 ## What this calculator doesn't do
 

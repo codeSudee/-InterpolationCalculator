@@ -5,7 +5,6 @@ import { getDictionary, localizedPath } from "../i18n/utils";
 import type { Locale } from "../i18n/languages";
 import { landingPages } from "../data/landing-pages";
 import { personJsonLd } from "../data/author";
-import { Content as HomeGuide } from "./home-guide.md";
 
 interface Props {
 	locale: Locale;
@@ -13,6 +12,9 @@ interface Props {
 
 const { locale } = Astro.props;
 const dict = getDictionary(locale);
+// home-guide.md is English; home-guide.<locale>.md is its translation. A locale without one shows no guide.
+const guides = import.meta.glob<{ Content: any }>("./home-guide*.md", { eager: true });
+const HomeGuide = guides[locale === "en" ? "./home-guide.md" : `./home-guide.${locale}.md`]?.Content;
 
 const site = Astro.site!;
 const pageUrl = new URL(Astro.url.pathname, site).toString();
@@ -256,12 +258,16 @@ if (locale === "en") {
 						<p class="mt-1 text-sm leading-relaxed text-body">{page.blurb}</p>
 					</li>
 				))}
+				<li>
+					<a href="/table-interpolation-calculator/" class="interactive text-sm font-medium text-link underline-offset-4 hover:text-link-deep hover:underline">Table interpolation calculator</a>
+					<p class="mt-1 text-sm leading-relaxed text-body">Paste a whole table from Excel or a PDF and look up many x values in one go.</p>
+				</li>
 			</ul>
 		</section>
 	)}
 
-	<!-- English-only guide, written in Markdown (home-guide.md). Not machine-translated into the other locales. -->
-	{locale === "en" && (
+	<!-- Guide written in Markdown: home-guide.md, plus home-guide.<locale>.md translations. -->
+	{HomeGuide && (
 		<section data-reveal class="container-page py-12 sm:py-16">
 			<div class="prose-site mx-auto max-w-3xl"><HomeGuide /></div>
 		</section>
