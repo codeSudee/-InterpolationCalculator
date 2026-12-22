@@ -21,6 +21,16 @@
 - [Table interpolation calculator](https://interpcalc.com/table-interpolation-calculator/): paste a two-column table, look up many x values at once
 - [Blog](https://interpcalc.com/blog/): posts that each answer one interpolation question with worked numbers
 
+## Blog posts
+
+- [What Is Interpolation? Meaning, Methods and a Worked Example](https://interpcalc.com/blog/what-is-interpolation/): Interpolation estimates a value between known data points. See what it means and how six methods compare on one real table of water viscosity.
+- [What Is Extrapolation in Statistics? Meaning and Examples](https://interpcalc.com/blog/what-is-extrapolation-in-statistics/): Extrapolation predicts beyond the range of your data. See a regression on CDC height data go wrong, and why a 95% prediction interval won't warn you.
+- [Linear Interpolation With 3 or More Points: Which Method?](https://interpcalc.com/blog/linear-interpolation-multiple-points/): Got 3, 4 or more data points? Compare piecewise linear with a Lagrange curve on real NIST data, see where each one fails, and pick the right one.
+- [Interpolation vs Regression: When to Use Each](https://interpcalc.com/blog/interpolation-vs-regression/): Interpolation passes through every point; regression fits a trend through noisy ones. A decision guide, a NIST dataset done both ways, and Excel steps.
+- [How to Interpolate a Z Table or T Table (With Error Checks)](https://interpcalc.com/blog/z-table-t-table-interpolation/): Read z values between table rows, find z for 0.95 or 0.99, and get t critical values for a df that isn't listed, with errors measured against exact values.
+- [Linear Interpolation for Median, Quartiles and Percentiles](https://interpcalc.com/blog/linear-interpolation-median-quartiles/): Find the median, quartiles and any percentile of grouped data by linear interpolation, with one worked table and the mistakes that cost marks.
+- [IRR by Linear Interpolation: Formula and Worked Example](https://interpcalc.com/blog/irr-linear-interpolation-formula/): Estimate an IRR by hand from two NPVs. The interpolation formula, a full worked example, and why a wide gap between rates can flip the decision.
+
 ## About the site
 
 - [About](https://interpcalc.com/about/)

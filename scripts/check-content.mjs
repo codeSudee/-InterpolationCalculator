@@ -5,7 +5,7 @@
 //   - long paragraphs copied across indexable pages
 //   - duplicate <title> or meta description between indexable pages
 //   - indexable pages missing from the sitemap, or noindexed pages listed in it
-//   - guide pages and blog posts without a byline/date, or guides missing from public/llms.txt
+//   - guide pages and blog posts without a byline/date, or either missing from public/llms.txt
 //
 // Usage: node scripts/check-content.mjs [distDir]
 
@@ -145,6 +145,7 @@ for (const slug of guideSlugs) {
 
 for (const p of pages.filter((x) => /^\/blog\/.+/.test(x.path))) {
 	if (!/rel="author"/.test(p.html) || !/<time datetime=/.test(p.html)) errors.push(`${p.path}: missing author byline or date`);
+	if (!llms.includes(`${SITE}${p.path}`)) errors.push(`${p.path}: not listed in public/llms.txt`);
 }
 if (!llms.includes(`${SITE}/blog/`)) errors.push("/blog/: not listed in public/llms.txt");
 
